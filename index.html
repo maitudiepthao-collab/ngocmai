@@ -12,7 +12,7 @@
       --bg-top: #e8f5ff;
       --bg-mid: #f6fbff;
       --bg-bottom: #fdf1f8;
-      --surface: rgba(255, 255, 255, 0.9);
+      --surface: rgba(255, 255, 255, 0.94);
       --surface-solid: #ffffff;
       --surface-soft: #eff8ff;
       --border: #c7e4fb;
@@ -20,7 +20,7 @@
       --muted: #4b657d;
       --accent: #0284c7;
       --accent-soft: #dff2fe;
-      --purple: #6366f1;
+      --purple: #4f46e5;
       --purple-soft: #eef2ff;
       --pink: #db2777;
       --pink-soft: #fce7f3;
@@ -28,14 +28,16 @@
       --ok-text: #166534;
       --warn-bg: #fef3c7;
       --warn-text: #92400e;
+      --reply-bg: #f0fdf4;
+      --reply-border: #bbf7d0;
+      --reply-text: #14532d;
       --shadow: 0 12px 32px rgba(14, 116, 144, 0.08);
     }
-
     html.dark {
       --bg-top: #091726;
       --bg-mid: #0e2238;
       --bg-bottom: #191830;
-      --surface: rgba(15, 34, 56, 0.88);
+      --surface: rgba(15, 34, 56, 0.92);
       --surface-solid: #112942;
       --surface-soft: #163352;
       --border: #254b70;
@@ -51,214 +53,141 @@
       --ok-text: #86efac;
       --warn-bg: rgba(251, 191, 36, 0.18);
       --warn-text: #fde68a;
-      --shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+      --reply-bg: rgba(34, 197, 94, 0.12);
+      --reply-border: rgba(74, 222, 128, 0.3);
+      --reply-text: #dcfce7;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
     }
-
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: "Be Vietnam Pro", system-ui, sans-serif;
-      color: var(--text);
+      margin: 0; font-family: "Be Vietnam Pro", system-ui, sans-serif; color: var(--text);
       background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
+      min-height: 100vh; -webkit-font-smoothing: antialiased;
     }
-
     .font-display { font-family: "Fraunces", Georgia, serif; }
     .font-cute { font-family: "Quicksand", "Be Vietnam Pro", sans-serif; }
-
     .progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
     .progress-fill {
-      height: 100%; width: 100%; transform-origin: left center;
-      transform: scale3d(0, 1, 1);
+      height: 100%; width: 100%; transform-origin: left center; transform: scale3d(0, 1, 1);
       background: linear-gradient(90deg, var(--accent), var(--purple), var(--pink));
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform;
     }
-
-    .shell {
-      max-width: 1300px; margin: 0 auto; padding: 20px;
-      display: grid; grid-template-columns: 292px minmax(0, 1fr); gap: 22px; align-items: start;
-    }
-
+    .shell { max-width: 1320px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 292px minmax(0, 1fr); gap: 22px; align-items: start; }
     .sidebar {
       position: sticky; top: 20px; background: var(--surface); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: 26px; padding: 18px;
-      box-shadow: var(--shadow); max-height: calc(100vh - 40px); overflow-y: auto;
+      border: 1px solid var(--border); border-radius: 26px; padding: 18px; box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px); overflow-y: auto;
     }
-
     .avatar-wrap { display: flex; gap: 12px; align-items: center; padding-bottom: 14px; border-bottom: 1px dashed var(--border); }
     .avatar-wrap img { width: 62px; height: 62px; border-radius: 18px; object-fit: cover; border: 3px solid var(--surface-solid); }
-
     .nav-group-label { margin: 14px 6px 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
     .nav-btn {
       width: 100%; text-align: left; border: 0; background: transparent; color: var(--text);
       padding: 9px 11px; border-radius: 14px; cursor: pointer; display: flex; align-items: center; gap: 9px;
-      font-size: 13px; font-weight: 500;
-      transition: background-color 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      font-size: 13px; font-weight: 500; transition: background-color 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .nav-btn:hover { background: var(--accent-soft); transform: translate3d(4px, 0, 0); }
     .nav-btn.active { background: var(--accent); color: #fff; font-weight: 600; box-shadow: 0 8px 18px rgba(2, 132, 199, 0.24); }
-    .nav-code { font-family: "Quicksand", sans-serif; font-size: 11px; font-weight: 700; min-width: 38px; opacity: 0.88; }
-
-    .main-card {
-      background: var(--surface); backdrop-filter: blur(14px); border: 1px solid var(--border);
-      border-radius: 30px; padding: 28px 32px 34px; box-shadow: var(--shadow); min-height: 78vh;
-    }
-
+    .nav-code { font-family: "Quicksand", sans-serif; font-size: 11px; font-weight: 700; min-width: 44px; opacity: 0.9; }
+    .main-card { background: var(--surface); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 30px; padding: 28px 34px 36px; box-shadow: var(--shadow); min-height: 80vh; }
     .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
     .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
     .btn {
       border: 1px solid var(--border); background: var(--surface-solid); color: var(--text);
       padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
-      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 200ms ease;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
     }
-    .btn:hover { transform: translate3d(0, -2px, 0); border-color: var(--accent); box-shadow: 0 6px 14px rgba(2, 132, 199, 0.12); }
-    .btn:active { transform: translate3d(0, 0, 0) scale(0.98); }
+    .btn:hover { transform: translate3d(0, -2px, 0); border-color: var(--accent); }
     .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    .stage {
-      opacity: 1; transform: translate3d(0, 0, 0);
-      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
-    }
-    .stage.is-leaving { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.992); }
-
-    .hero-head {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
-      padding-bottom: 18px; border-bottom: 1px dashed var(--border); margin-bottom: 20px;
-    }
+    .stage { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform, opacity; }
+    .stage.is-leaving { opacity: 0; transform: translate3d(0, 14px, 0); }
+    .hero-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 18px; border-bottom: 1px dashed var(--border); margin-bottom: 20px; }
     .kicker { font-size: 12px; font-weight: 700; color: var(--pink); letter-spacing: 0.04em; text-transform: uppercase; }
     .lesson-title { margin: 4px 0 0; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; font-style: italic; }
-
     .seal-badge {
-      width: 78px; height: 78px; border-radius: 999px; flex-shrink: 0;
-      display: grid; place-items: center; text-align: center; padding: 8px;
-      background: radial-gradient(circle at 30% 25%, #93c5fd, #4f46e5);
-      color: #fff; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 11px; line-height: 1.15;
+      width: 78px; height: 78px; border-radius: 999px; flex-shrink: 0; display: grid; place-items: center; text-align: center; padding: 8px;
+      background: radial-gradient(circle at 30% 25%, #93c5fd, #4f46e5); color: #fff;
+      font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 11px; line-height: 1.15;
       border: 3px solid var(--surface-solid); box-shadow: 0 10px 22px rgba(79, 70, 229, 0.25);
       animation: sealFloat 4.6s ease-in-out infinite;
     }
-    @keyframes sealFloat {
-      0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
-      50% { transform: translate3d(0, -5px, 0) rotate(3deg); }
-    }
-
+    @keyframes sealFloat { 0%, 100% { transform: translate3d(0,0,0) rotate(-3deg); } 50% { transform: translate3d(0,-5px,0) rotate(3deg); } }
+    .sec-h2 { margin: 24px 0 10px; font-family: "Fraunces", serif; font-style: italic; font-size: 22px; color: var(--purple); }
+    .sec-h3 { margin: 0 0 8px; font-family: "Fraunces", serif; font-style: italic; font-size: 17px; color: var(--accent); }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-
-    .box {
-      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px;
-      padding: 18px 20px; margin-bottom: 16px;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
-    }
-    .box:hover { transform: translate3d(0, -2px, 0); box-shadow: 0 10px 24px rgba(2, 132, 199, 0.08); }
-    .box h3 { margin: 0 0 8px; font-family: "Fraunces", serif; font-style: italic; font-size: 18px; color: var(--accent); }
+    .box { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px; padding: 18px 20px; margin-bottom: 14px; }
     .box p { margin: 0 0 8px; line-height: 1.65; font-size: 14px; }
     .box p:last-child { margin-bottom: 0; }
+    .hint-strip { background: var(--purple-soft); border-left: 4px solid var(--purple); border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; font-style: italic; }
+    .compare-box { background: var(--purple-soft); border-left: 4px solid var(--purple); border-radius: 16px; padding: 14px 16px; margin-top: 12px; font-size: 13.5px; line-height: 1.65; }
+    .legal-note { background: var(--pink-soft); border-left: 4px solid var(--pink); border-radius: 16px; padding: 14px 16px; margin: 16px 0; font-size: 13.5px; line-height: 1.65; }
 
-    .hint-strip {
-      background: var(--purple-soft); border-left: 4px solid var(--purple);
-      border-radius: 14px; padding: 10px 14px; margin-bottom: 14px;
-      font-size: 13px; font-style: italic; color: var(--text);
+    /* Thẻ mở/đóng 3 tầng giống mẫu */
+    .tier-card { border: 1px solid var(--border); border-radius: 20px; background: var(--surface-soft); margin-bottom: 10px; overflow: hidden; transition: border-color 180ms ease; }
+    .tier-card.open { background: var(--surface-solid); border-color: var(--purple); box-shadow: 0 8px 22px rgba(79, 70, 229, 0.08); }
+    .tier-head {
+      width: 100%; border: 0; background: transparent; color: var(--text); padding: 13px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; text-align: left;
     }
+    .tier-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .tier-tag { background: var(--purple); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; flex-shrink: 0; }
+    .tier-quote { font-size: 13.5px; font-style: italic; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tier-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 12px; font-style: italic; color: var(--purple); font-weight: 600; }
+    .tier-arrow { width: 28px; height: 28px; border-radius: 999px; background: var(--purple-soft); display: grid; place-items: center; transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .tier-card.open .tier-arrow { transform: rotate(180deg); background: var(--purple); color: #fff; }
+    .tier-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .tier-card.open .tier-collapse { grid-template-rows: 1fr; }
+    .tier-inner { overflow: hidden; }
+    .tier-body { padding: 0 16px 16px; }
+    .prompt-strip { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px; font-size: 13.5px; font-style: italic; margin-bottom: 10px; }
+    .reply-card { background: var(--reply-bg); border: 1px solid var(--reply-border); color: var(--reply-text); border-radius: 16px; padding: 14px 16px; font-size: 13.5px; line-height: 1.65; }
+    .reply-title { font-size: 12px; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .evidence-frame { margin-top: 10px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface-soft); }
+    .evidence-frame img { width: 100%; max-height: 220px; object-fit: cover; display: block; }
+    .evidence-cap { padding: 8px 12px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
 
-    .legal-note {
-      background: var(--pink-soft); border-left: 4px solid var(--pink);
-      border-radius: 16px; padding: 14px 16px; margin-bottom: 16px; font-size: 13.5px; line-height: 1.6;
-    }
-
-    /* Dải bước bấm mở */
-    .step-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-    .step-pill {
-      width: 34px; height: 34px; border-radius: 11px; border: 1px solid var(--border);
-      background: var(--surface-soft); color: var(--text); font-family: "Quicksand", sans-serif;
-      font-weight: 700; cursor: pointer; transition: all 180ms ease;
-    }
-    .step-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); transform: translate3d(0, -2px, 0); }
-
-    /* Accordion mở/đóng */
-    .acc-item { border: 1px solid var(--border); border-radius: 18px; background: var(--surface-solid); margin-bottom: 12px; overflow: hidden; }
-    .acc-head {
-      width: 100%; border: 0; background: var(--surface-soft); color: var(--text);
-      padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      cursor: pointer; text-align: left; font-weight: 600; font-size: 13.5px;
-    }
-    .acc-body { display: none; padding: 16px; }
-    .acc-item.open .acc-body { display: block; animation: fadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translate3d(0, 6px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-
-    .reply-box {
-      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 16px;
-      padding: 14px 16px; margin-top: 10px; font-size: 13.5px; line-height: 1.65; color: #14532d;
-    }
-    html.dark .reply-box { background: rgba(34, 197, 94, 0.12); border-color: rgba(74, 222, 128, 0.3); color: #dcfce7; }
-
-    /* Cây thư mục OS */
     .os-window { border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: var(--surface-solid); }
     .os-bar { background: var(--surface-soft); padding: 9px 14px; display: flex; align-items: center; gap: 7px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted); }
     .dot { width: 10px; height: 10px; border-radius: 999px; }
-    .tree-row { padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--border); font-size: 13px; cursor: pointer; }
+    .tree-row { padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--border); font-size: 13px; }
     .tree-row:last-child { border-bottom: 0; }
-    .tree-row:hover { background: var(--surface-soft); }
-
-    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-    .chip { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
-
+    .pill { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; }
+    .pill-pink { background: var(--pink-soft); color: var(--pink); }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .step-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .step-pill { width: 34px; height: 34px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); font-family: "Quicksand", sans-serif; font-weight: 700; cursor: pointer; }
+    .step-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+    .chip { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .chip.active { background: var(--purple); color: #fff; border-color: var(--purple); }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     th { background: var(--surface-soft); font-weight: 700; }
-
-    .status-pill { display: inline-block; border: 0; border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-    .status-done { background: var(--ok-bg); color: var(--ok-text); }
-    .status-doing { background: var(--warn-bg); color: var(--warn-text); }
-    .status-todo { background: var(--accent-soft); color: var(--muted); }
-
-    .contrib-row { margin-bottom: 12px; }
-    .contrib-track { height: 22px; border-radius: 999px; overflow: hidden; display: flex; background: var(--surface-soft); }
-    .contrib-ai { background: #818cf8; color: #fff; font-size: 11.5px; font-weight: 700; display: grid; place-items: center; transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1); }
-    .contrib-me { background: #ec4899; color: #fff; font-size: 11.5px; font-weight: 700; display: grid; place-items: center; transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1); }
-
-    .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--border); }
-
-    .toast {
-      position: fixed; right: 20px; bottom: 20px; z-index: 80;
-      background: var(--text); color: var(--surface-solid); padding: 10px 16px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; opacity: 0; transform: translate3d(0, 12px, 0);
-      transition: opacity 200ms ease, transform 200ms ease; pointer-events: none;
-    }
-    .toast.show { opacity: 1; transform: translate3d(0, 0, 0); }
+    .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; padding-top: 16px; border-top: 1px dashed var(--border); }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--text); color: var(--surface-solid); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; transform: translate3d(0,12px,0); transition: opacity 200ms ease, transform 200ms ease; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translate3d(0,0,0); }
     .mobile-toggle { display: none; }
-
     @media (max-width: 920px) {
       .shell { grid-template-columns: 1fr; }
-      .sidebar {
-        position: fixed; top: 0; left: 0; bottom: 0; width: 285px; max-height: 100vh;
-        border-radius: 0 24px 24px 0; z-index: 70; transform: translate3d(-105%, 0, 0);
-        transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .sidebar.open { transform: translate3d(0, 0, 0); }
+      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 285px; max-height: 100vh; border-radius: 0 24px 24px 0; z-index: 70; transform: translate3d(-105%,0,0); transition: transform 260ms cubic-bezier(0.22,1,0.36,1); }
+      .sidebar.open { transform: translate3d(0,0,0); }
       .mobile-toggle { display: inline-flex; }
       .grid-2, .grid-4 { grid-template-columns: 1fr; }
       .main-card { padding: 20px; }
     }
-
     @media print {
       .sidebar, .topbar, .pager, .progress-bar, .toast { display: none !important; }
       .shell { grid-template-columns: 1fr; padding: 0; }
       .main-card { box-shadow: none; border: 0; }
-      .acc-body { display: block !important; }
+      .tier-collapse { grid-template-rows: 1fr !important; }
     }
   </style>
 </head>
 <body>
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-
   <div class="shell">
     <aside class="sidebar" id="sidebar">
       <div class="avatar-wrap">
@@ -268,10 +197,9 @@
           <div id="studentMeta" style="font-size:12px;color:var(--muted);"></div>
         </div>
       </div>
-      <div class="nav-group-label">Mục lục hồ sơ</div>
+      <div class="nav-group-label">Mục lục 10 bài</div>
       <div id="navList"></div>
     </aside>
-
     <main class="main-card">
       <div class="topbar">
         <div style="display:flex;align-items:center;gap:8px;">
@@ -283,22 +211,21 @@
           <button class="btn primary" id="btnPrint">Xuất PDF</button>
         </div>
       </div>
-
       <section class="stage" id="stage"></section>
-
       <div class="pager">
         <button class="btn" id="btnPrev">← Mục trước</button>
         <button class="btn primary" id="btnNext">Mục tiếp theo →</button>
       </div>
     </main>
   </div>
-
   <div class="toast" id="toast"></div>
 
   <script>
     // =========================================================================
-    // SỬA NỘI DUNG Ở ĐÂY — Dữ liệu Portfolio, 10 bài & khối tương tác
+    // SỬA NỘI DUNG Ở ĐÂY — 10 bài đồng bộ thẻ 3 tầng, minh chứng & đối chiếu
     // =========================================================================
+    const EVIDENCE_IMG = "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=75";
+
     const PORTFOLIO_DATA = {
       student: {
         name: "Phùng Thị Ngọc Mai",
@@ -306,540 +233,273 @@
         school: "Trường Đại học Luật – ĐHQGHN",
         course: "Nhập môn Công nghệ số & Ứng dụng Trí tuệ nhân tạo",
         avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
-        intro:
-          "Hồ sơ tập hợp 10 bài thực hành gắn kỹ năng số và AI tạo sinh với kỷ luật lập luận, kiểm chứng nguồn và trách nhiệm nghề nghiệp của sinh viên Luật.",
-        stats: [
-          { label: "Bài thực hành", value: "10/10" },
-          { label: "Tiêu chí CRAAP", value: "5 bước" },
-          { label: "Luật đối chiếu", value: "4 nước" },
-          { label: "Cam kết AI", value: "6/6" }
-        ],
-        radar: [
-          { label: "Hồ sơ số", val: 88 },
-          { label: "Tra cứu", val: 90 },
-          { label: "Prompt", val: 86 },
-          { label: "Hợp tác", val: 87 },
-          { label: "Sáng tạo", val: 89 },
-          { label: "Liêm chính", val: 95 }
-        ]
+        intro: "Hồ sơ lưu trữ 10 bài thực hành đồng bộ cấu trúc mở/đóng 3 tầng, bảng đối chiếu, minh chứng ảnh/liên kết và góc nhìn pháp lý của sinh viên Luật."
       },
       sections: [
         {
-          id: "intro",
-          code: "Mở đầu",
-          title: "Lời mở đầu & Năng lực số",
-          kicker: "Digital Portfolio · K70A4",
-          seal: "🐰 K70A4\nĐH Luật",
-          type: "intro"
+          id: "intro", code: "Mở đầu", title: "Lời mở đầu & Định hướng", kicker: "Digital Portfolio · K70A4", seal: "🐰 K70A4\nĐH Luật",
+          type: "intro",
+          stats: [
+            { label: "Bài thực hành", value: "10/10" },
+            { label: "Thẻ đối chiếu", value: "3 tầng" },
+            { label: "Hệ luật đối chiếu", value: "4 nước" },
+            { label: "Cam kết AI", value: "6/6" }
+          ],
+          about: "Mỗi bài đều có mục tiêu, công cụ, quy trình, thẻ mở/đóng 3 tầng (ngữ cảnh – phản hồi – minh chứng), nhận định so sánh và lưu ý pháp lý."
         },
         {
-          id: "bai-01",
-          code: "Bài 01",
-          title: "Quản lý tệp tin, thư mục & kỷ luật hồ sơ số",
-          kicker: "Bài thực hành 01",
-          seal: "🐻 Hồ sơ\nchuẩn",
-          badge: "Hồ sơ & Chứng cứ số",
-          goal: "Thiết lập cây thư mục chuẩn, quy ước đặt tên bất biến, sao lưu/khôi phục và bảo toàn lịch sử phiên bản.",
-          tools: ["File Explorer / Finder", "Cloud Drive", "Version Log"],
+          id: "bai-01", code: "Bài 01", title: "Thao tác cơ bản với tệp tin và thư mục", kicker: "Bài thực hành 01", seal: "🐻 Hồ sơ\nchuẩn",
+          goal: "Quản lý tệp, thư mục, khôi phục từ thùng rác và bảo toàn lịch sử phiên bản hồ sơ số.",
+          tools: ["File Explorer / Finder", "Cloud Drive", "Trash / Restore"],
           tree: [
-            { name: "HoSo_K70A4_NhapMonSo", tag: "Thư mục gốc", cls: "status-todo", note: "Tách riêng dữ liệu gốc, bản nháp và bản nộp." },
-            { name: "  01_NguonGoc/Luat_SHTT_hop_nhat.pdf", tag: "Bản gốc", cls: "status-done", note: "Khóa chỉ đọc, không chỉnh sửa đè lên nguồn." },
-            { name: "  02_BanNhap/Bai01_draft_v2.docx", tag: "Đang rà soát", cls: "status-doing", note: "Ghi chú thay đổi theo ngày để đối chiếu." },
-            { name: "  03_MinhChung/Trash_restore_20261227.png", tag: "Khôi phục", cls: "status-done", note: "Chứng minh khả năng phục hồi dữ liệu." }
+            { name: "📁 HoSo_K70A4_PhungThiNgocMai", indent: 0, tag: "Thư mục gốc", cls: "pill-ok" },
+            { name: "📄 GhiChuQuanTrong.txt", indent: 1, tag: "khôi phục từ Trash", cls: "pill-pink" },
+            { name: "📁 TaiLieu", indent: 1, tag: "Phân loại", cls: "pill-warn" },
+            { name: "📄 GhiChuQuanTrong.txt", indent: 2, tag: "bản sao chép", cls: "pill-pink" },
+            { name: "📄 DiChuyen.txt", indent: 2, tag: "đã di chuyển", cls: "pill-pink" }
           ],
-          stepsDetail: Array.from({ length: 11 }, (_, i) => ({
-            num: i + 1,
-            title: `Bước ${i + 1}`,
-            desc: `Thao tác kiểm soát tệp tin #${i + 1}: rà soát tên chuẩn, phân loại thư mục con và đối chiếu bản sao lưu.`
-          })),
-          legalNote: "Trong thực hành pháp lý, mất lịch sử phiên bản hoặc sửa đè bản gốc có thể làm suy giảm giá trị chứng minh của tài liệu điện tử.",
-          deliverable: "Cây thư mục chuẩn, chuỗi 11 bước minh chứng và quy ước đặt tên.",
-          selfReview: "Đã chuẩn hóa tên tệp; cần bổ sung ảnh chụp đối chiếu đa thiết bị."
+          steps11: [
+            "Tạo thư mục gốc K70A4", "Tạo ngăn 01_NguonGoc", "Tạo ngăn 02_BanNhap", "Tạo ngăn 03_MinhChung",
+            "Đặt tên chuẩn ngày", "Sao chép bản đối chiếu", "Di chuyển tệp chuyên đề", "Xóa thử vào Trash",
+            "Kiểm tra thùng rác", "Khôi phục & đối chiếu", "Chụp ảnh minh chứng"
+          ],
+          tiers: [
+            { tag: "Bản gốc", quote: "Khóa chỉ đọc trước khi chỉnh sửa", open: true, prompt: "HoSo_K70A4/01_NguonGoc/Luat_SHTT_hop_nhat.pdf", fast: "Giữ nguyên bản gốc không sửa đè.", simple: "Luôn nhân bản sang thư mục nháp trước khi ghi chú.", example: "Tránh nhầm lẫn giữa bản gốc và bản đã gạch chân.", img: EVIDENCE_IMG, cap: "Minh chứng cây thư mục & phân tầng" },
+            { tag: "Khôi phục", quote: "Kiểm tra Trash & phục hồi đúng vị trí", open: false, prompt: "Restore GhiChuQuanTrong.txt from Trash", fast: "Xác nhận tên, ngày và dung lượng sau khi khôi phục.", simple: "Thử phục hồi giúp biết chắc không mất dữ liệu.", example: "Đối chiếu hash/mốc thời gian trước và sau.", img: EVIDENCE_IMG, cap: "Minh chứng nhật ký phục hồi" }
+          ],
+          compare: "Tách bạch bản gốc và bản nháp giúp truy vết chính xác nguồn gốc tài liệu khi cần giải trình.",
+          legalNote: "Trong hồ sơ pháp lý, sửa đè bản gốc hoặc thiếu lịch sử phiên bản làm suy yếu giá trị chứng minh điện tử."
         },
         {
-          id: "bai-02",
-          code: "Bài 02",
-          title: "Chiến lược tra cứu & thẩm định nguồn học thuật",
-          kicker: "Bài thực hành 02",
-          seal: "🐱 CRAAP\nCheck",
-          badge: "Tra cứu & Đánh giá",
-          goal: "Ghép chuỗi truy vấn có kiểm soát, phân tầng nguồn pháp lý và chấm điểm độ tin cậy CRAAP.",
-          tools: ["Google Scholar", "VNU-LIC", "Toán tử tìm kiếm"],
-          queries: [
-            '"copyright" "generative AI" filetype:pdf',
-            'site:gov.vn "quyền tác giả" "trí tuệ nhân tạo"',
-            '("property restitution" OR "revendication") civil law'
+          id: "bai-02", code: "Bài 02", title: "Tìm kiếm và đánh giá thông tin học thuật", kicker: "Bài thực hành 02", seal: "🐱 CRAAP\nCheck",
+          goal: "Kết hợp toán tử tìm kiếm, khai thác cơ sở dữ liệu học thuật và đánh giá nguồn theo CRAAP.",
+          tools: ["Google Scholar", "VNU-LIC", "CRAAP"],
+          keywords: ['"copyright" "generative AI" filetype:pdf', 'site:gov.vn "quyền tác giả" AI', '(authorship OR originality) AI'],
+          sourcesTable: [
+            ["1", "Luật Sở hữu trí tuệ (hợp nhất)", "QPPL", "★★★★★", "Căn cứ pháp lý gốc"],
+            ["2", "Nghiên cứu so sánh quyền tác giả AI", "Tạp chí", "★★★★☆", "Đối chiếu cước chú"],
+            ["3", "Báo cáo UNESCO về AI giáo dục", "Quốc tế", "★★★★★", "Khung khuyến nghị"],
+            ["4", "Chuyên khảo phương pháp luật", "Sách", "★★★★☆", "Nền tảng khái niệm"],
+            ["5", "Hướng dẫn liêm chính ĐHQGHN", "Nội bộ", "★★★★★", "Áp dụng trực tiếp"]
           ],
-          sources: [
-            { title: "Luật Sở hữu trí tuệ (văn bản hợp nhất)", type: "Văn bản QPPL", stars: 5, note: "Ưu tiên cao nhất khi viện dẫn quy định." },
-            { title: "Nghiên cứu so sánh quyền tác giả & AI", type: "Tạp chí khoa học", stars: 4, note: "Dùng làm lập luận tham khảo, kiểm chứng cước chú." },
-            { title: "Báo cáo chính sách số quốc tế", type: "Báo cáo tổ chức", stars: 4, note: "Đối chiếu xu hướng, không thay thế luật trong nước." }
+          tiers: [
+            { tag: "C - Currency", quote: "Ưu tiên văn bản hợp nhất & cập nhật", open: true, prompt: "Kiểm tra hiệu lực & ngày sửa đổi gần nhất", fast: "Không dùng bản hết hiệu lực làm căn cứ.", simple: "Luật thay đổi theo từng kỳ họp.", example: "Đối chiếu mục hiệu lực trước khi trích dẫn.", img: EVIDENCE_IMG, cap: "Ảnh đối chiếu hiệu lực nguồn" },
+            { tag: "A - Authority", quote: "Xác minh cơ quan ban hành & tác giả", open: false, prompt: "Đối chiếu VNU-LIC / cổng thông tin chính thức", fast: "Tách rõ văn bản nhà nước và bài bình luận.", simple: "Nguồn uy tín thì lập luận mới đứng vững.", example: "Dùng blog cá nhân chỉ để gợi ý từ khóa.", img: EVIDENCE_IMG, cap: "Ảnh bảng xếp hạng CRAAP" }
           ],
-          legalNote: "Không lấy bản tóm tắt của AI làm căn cứ viện dẫn; luôn kiểm tra hiệu lực và văn bản gốc.",
-          deliverable: "Bộ từ khóa chuẩn, ô ghép truy vấn và bảng xếp hạng nguồn.",
-          selfReview: "Đủ tầng nguồn; cần bổ sung thêm số liệu án lệ đối chiếu."
+          compare: "Kết hợp ngoặc kép + filetype:pdf + CRAAP giúp lọc nhiễu nhanh và tránh trích nhầm nguồn không kiểm chứng.",
+          legalNote: "Không lấy câu trả lời AI làm căn cứ pháp lý; luôn mở văn bản gốc để kiểm tra hiệu lực."
         },
         {
-          id: "bai-03",
-          code: "Bài 03",
-          title: "Kỹ thuật viết Prompt cho tư duy pháp lý",
-          kicker: "Bài thực hành 03",
-          seal: "🐥 Prompt\nChuẩn",
-          badge: "Prompt Engineering",
-          goal: "So sánh prompt sơ sài với prompt có giới hạn điều luật/phạm vi, mở từng thẻ để xem phản hồi và lưu ý kiểm chứng.",
-          tools: ["LLM Workspace", "Prompt Checklist", "Source Check"],
-          accordions: [
-            {
-              tag: "Prompt cơ bản",
-              title: "“Giải thích quyền tác giả với sản phẩm AI là gì?”",
-              open: true,
-              prompt: "Giải thích quyền tác giả với sản phẩm AI là gì?",
-              reply:
-                "<strong>Phản hồi mẫu:</strong> Quyền tác giả thường gắn với sáng tạo trực tiếp của con người. Khi AI tạo nội dung, các hệ thống pháp luật có thể phân biệt giữa tác phẩm do con người định hướng và đầu ra tự động hoàn toàn.<br><strong>Lưu ý kiểm chứng:</strong> Cần đối chiếu điều khoản cụ thể về tác giả, chủ sở hữu và tác phẩm phái sinh."
-            },
-            {
-              tag: "Prompt tối ưu",
-              title: "Ràng buộc phạm vi, chống bịa điều luật & tách phần cần kiểm chứng",
-              open: false,
-              prompt:
-                "Bạn là trợ lý nghiên cứu pháp lý. Chỉ dựa trên đoạn trích đính kèm, liệt kê 3 tranh cãi về quyền tác giả với sản phẩm AI; không tự bịa số điều luật, đánh dấu [Cần kiểm chứng] nếu thiếu căn cứ.",
-              reply:
-                "<strong>Phản hồi mẫu:</strong> (1) Chủ thể sáng tạo; (2) Mức độ can thiệp của con người; (3) Rủi ro dữ liệu huấn luyện.<br><strong>Lưu ý kiểm chứng:</strong> Bắt buộc mở văn bản gốc trước khi trích dẫn."
-            }
+          id: "bai-03", code: "Bài 03", title: "Viết prompt hiệu quả & chống ảo giác pháp lý", kicker: "Bài thực hành 03", seal: "🐥 Prompt\nChuẩn",
+          goal: "So sánh Prompt cơ bản, cải tiến và nâng cao có ràng buộc phạm vi để hạn chế bịa điều luật.",
+          tools: ["LLM Workspace", "Constraint Check", "Diff Review"],
+          tiers: [
+            { tag: "Prompt cơ bản", quote: "“Giải thích quyền tác giả với AI là gì?”", open: true, prompt: "Giải thích quyền tác giả với sản phẩm AI là gì?", fast: "Trả lời chung chung, dễ trộn thông tin các nước.", simple: "Hỏi ngắn thì nhận bản tóm tắt sơ sài.", example: "Dễ thiếu phân biệt giữa tác giả tự nhiên và AI.", img: EVIDENCE_IMG, cap: "Ảnh đối chiếu Prompt cơ bản" },
+            { tag: "Prompt cải tiến", quote: "“Giải thích cho sinh viên Luật năm nhất...”", open: false, prompt: "Giải thích quyền tác giả với AI cho sinh viên Luật năm nhất kèm ví dụ.", fast: "Có cấu trúc hơn nhưng vẫn cần kiểm tra điều luật.", simple: "Thêm đối tượng đọc giúp ví dụ sát hơn.", example: "Gắn ví dụ tranh chấp minh họa.", img: EVIDENCE_IMG, cap: "Ảnh đối chiếu Prompt cải tiến" },
+            { tag: "Prompt nâng cao", quote: "“Chỉ dựa trên đoạn trích, gắn [Cần kiểm chứng]...”", open: false, prompt: "Bạn là trợ lý pháp lý. Chỉ dùng đoạn trích đính kèm, không tự bịa số điều.", fast: "Giảm rõ ảo giác pháp lý và buộc khai báo chỗ thiếu.", simple: "Khóa khung để AI không tự đoán bừa.", example: "Tách bạch luận điểm chắc chắn và mục cần tra cứu.", img: EVIDENCE_IMG, cap: "Ảnh đối chiếu Prompt nâng cao" }
           ],
-          legalNote: "Rủi ro lớn nhất của AI trong ngành Luật là bịa số điều, trích sai hiệu lực hoặc nhầm bình luận với quy định bắt buộc.",
-          deliverable: "Bộ accordion prompt mở/đóng, nút copy và nhật ký kiểm chứng.",
-          selfReview: "Giảm rõ trả lời lan man; cần thêm tình huống tranh chấp thực tế."
+          compare: "Prompt cơ bản chỉ nêu định nghĩa; Prompt nâng cao khóa phạm vi và ép AI chỉ ra điểm cần kiểm chứng.",
+          legalNote: "Một điều luật bịa đặt do AI có thể làm hỏng toàn bộ luận điểm pháp lý."
         },
         {
-          id: "bai-04",
-          code: "Bài 04",
-          title: "Hợp tác nhóm trực tuyến & kiểm soát tiến độ",
-          kicker: "Bài thực hành 04",
-          seal: "🐧 Cộng tác\nNhóm",
-          badge: "Teamwork",
-          goal: "Theo dõi phân công theo dạng bảng, bấm đổi trạng thái trực tiếp để cập nhật % hoàn thành của nhóm.",
-          tools: ["Google Sheets", "Docs/Slides chung", "Version Tracker"],
+          id: "bai-04", code: "Bài 04", title: "Hợp tác nhóm trực tuyến & kiểm soát tiến độ", kicker: "Bài thực hành 04", seal: "🐧 Cộng tác\nNhóm",
+          goal: "Điều phối nhóm qua bảng phân công, mốc hạn trung gian và rà soát chéo trước hạn nộp.",
+          tools: ["Google Sheets", "Docs/Slides", "Version Log"],
           tasks: [
-            { task: "Khung đề cương & vấn đề pháp lý", desc: "Chốt câu hỏi nghiên cứu", due: "04/12", status: "done" },
-            { task: "Đối chiếu nguồn & trích dẫn", desc: "Kiểm hiệu lực văn bản", due: "06/12", status: "done" },
-            { task: "Soạn kịch bản & lời thoại", desc: "Phân bổ thời lượng 5–7 phút", due: "08/12", status: "doing" },
-            { task: "Dựng video & phụ đề", desc: "Rà soát bản quyền âm thanh", due: "11/12", status: "todo" }
+            ["Khung đề cương & vấn đề luật", "Chốt phạm vi", "04/12", "Hoàn thành đúng hạn"],
+            ["Đối chiếu nguồn & hiệu lực", "Rà soát văn bản", "06/12", "Hoàn thành đúng hạn"],
+            ["Kịch bản & lời thoại 5–7 phút", "Ngọc Mai", "08/12", "Đang hoàn thành"],
+            ["Dựng video & phụ đề", "Thành viên 4", "11/12", "Chưa bắt đầu"]
           ],
-          legalNote: "Phân định rõ khâu soạn thảo, kiểm nguồn và phê duyệt giúp quy trách nhiệm minh bạch khi có sai sót.",
-          deliverable: "Bảng phân công đổi màu trạng thái + thanh tiến độ tự tính.",
-          selfReview: "Tiến độ bám sát; cần chuẩn hóa cách ghi chú nhận xét chung."
+          tiers: [
+            { tag: "Phân công", quote: "Rạch ròi người viết – người kiểm nguồn", open: true, prompt: "Bảng theo dõi trạng thái & hạn nội bộ (-48h)", fast: "Phát hiện trễ tiến độ sớm trước hạn nộp.", simple: "Ai làm phần nào ghi rõ ngay trên bảng.", example: "Chốt bản nháp trước hạn 2 ngày để soát lỗi.", img: EVIDENCE_IMG, cap: "Ảnh bảng tiến độ nhóm" }
+          ],
+          compare: "Có mốc hạn nội bộ và bảng trạng thái giúp nhóm không dồn việc vào phút chót.",
+          legalNote: "Phân định rõ trách nhiệm soạn thảo – phê duyệt giúp quy trách nhiệm minh bạch."
         },
         {
-          id: "bai-05",
-          code: "Bài 05",
-          title: "AI tạo sinh trong nghiên cứu & nội dung số",
-          kicker: "Bài thực hành 05",
-          seal: "☁️ Gen AI\nSáng tạo",
-          badge: "Gen AI & Biên tập",
-          goal: "Ước lượng tỷ lệ đóng góp AI vs. Tôi theo từng hạng mục, kéo thanh trượt để cập nhật biểu đồ vòng tổng thể.",
-          tools: ["Gen AI", "Editor Review", "Contribution Log"],
-          contributions: [
-            { label: "Ý tưởng & lập luận pháp lý", ai: 10, me: 90 },
-            { label: "Biên tập câu chữ & trích dẫn", ai: 35, me: 65 },
-            { label: "Hình nền & bố cục minh họa", ai: 55, me: 45 }
+          id: "bai-05", code: "Bài 05", title: "Lập kế hoạch & sáng tạo nội dung số đa phương tiện", kicker: "Bài thực hành 05", seal: "☁️ Gen AI\nSáng tạo",
+          goal: "Định lượng tỷ lệ đóng góp AI – Tôi ở từng khâu để giữ tính nguyên bản và tiếng nói cá nhân.",
+          tools: ["Canva", "CapCut", "Contribution Log"],
+          contrib: [
+            ["Ý tưởng, chủ đề, thông điệp", 0, 100],
+            ["Nội dung chữ & lập luận", 40, 60],
+            ["Hình nền & minh họa", 70, 30],
+            ["Bố cục & kiểm duyệt cuối", 25, 75]
           ],
-          legalNote: "Mức độ kiểm soát và sáng tạo của con người là điểm mấu chốt khi đánh giá tính nguyên bản của sản phẩm.",
-          deliverable: "Thanh tỷ lệ từng hạng mục + biểu đồ Donut tương tác.",
-          selfReview: "Giữ chủ động ở phần lập luận; cần ghi rõ hơn nguồn ảnh minh họa."
+          tiers: [
+            { tag: "Biên tập", quote: "Giữ 100% ý tưởng cốt lõi ở phía người học", open: true, prompt: "So sánh bản nháp AI và bản đã biên tập", fast: "AI chỉ hỗ trợ khung; lập luận do người viết chốt.", simple: "Đọc lại thành tiếng để bỏ văn dịch thô.", example: "Thay ví dụ chung bằng dẫn chứng sát đề.", img: EVIDENCE_IMG, cap: "Ảnh đối chiếu tỷ lệ đóng góp" }
+          ],
+          compare: "Tỷ lệ hỗ trợ của AI cao ở phần nền nhưng thấp ở ý tưởng và kiểm duyệt giúp giữ chất riêng.",
+          legalNote: "Mức độ can thiệp sáng tạo của con người là điểm mấu chốt khi bàn về tính nguyên bản."
         },
         {
-          id: "bai-06",
-          code: "Bài 06",
-          title: "Liêm chính học thuật, đạo đức AI & quyền tác giả",
-          kicker: "Bài thực hành 06",
-          seal: "🦉 Liêm\nchính",
-          badge: "Pháp lý & Đạo đức",
-          goal: "Bấm Cam kết ở từng nguyên tắc để ghi nhận chuẩn mực sử dụng AI có trách nhiệm.",
-          tools: ["Comparative Matrix", "Disclosure Note", "Pledge"],
+          id: "bai-06", code: "Bài 06", title: "Sử dụng AI có trách nhiệm & liêm chính học thuật", kicker: "Bài thực hành 06", seal: "🦉 Liêm\nchính",
+          goal: "Đối chiếu tranh luận quyền tác giả AI (Mỹ, Trung Quốc, Anh, Việt Nam) và cam kết 6 nguyên tắc.",
+          tools: ["Disclosure Note", "Comparative Matrix", "Pledge"],
           pledges: [
-            { title: "1. Minh bạch", sub: "Gắn với Ranh giới hỗ trợ / gian lận", desc: "Khai báo rõ khâu có dùng AI trong bài nộp." },
-            { title: "2. AI hỗ trợ, không thay thế", sub: "Gắn với Phát triển kỹ năng", desc: "Tự viết luận điểm và kết luận cốt lõi." },
-            { title: "3. Luôn kiểm chứng", sub: "Gắn với Trích dẫn & độ tin cậy", desc: "Không dùng số liệu/điều luật chưa đối chiếu nguồn gốc." },
-            { title: "4. Tôn trọng bản quyền", sub: "Gắn với Sở hữu trí tuệ", desc: "Không sao chép trái phép tài liệu có bảo hộ." },
-            { title: "5. Bảo mật dữ liệu", sub: "Gắn với An toàn thông tin", desc: "Không đưa hồ sơ mật hoặc thông tin nhạy cảm lên AI." },
-            { title: "6. Chịu trách nhiệm cuối", sub: "Gắn với Trách nhiệm pháp lý", desc: "Chấp nhận mọi hệ quả học thuật/pháp lý của bản nộp." }
+            "1. Minh bạch khâu dùng AI", "2. AI hỗ trợ, không thay thế", "3. Luôn kiểm chứng nguồn gốc",
+            "4. Tôn trọng quyền tác giả", "5. Bảo mật dữ liệu cá nhân", "6. Chịu trách nhiệm bản nộp"
           ],
-          legalNote: "Minh bạch phạm vi dùng AI không làm giảm giá trị bài làm mà giúp bảo vệ người học trước rủi ro liêm chính.",
-          deliverable: "Danh sách cam kết tương tác 6/6 + tuyên bố minh bạch.",
-          selfReview: "Lập luận rõ; cần cập nhật thêm dẫn chứng tranh chấp thực tiễn."
+          tiers: [
+            { tag: "Đối chiếu", quote: "So sánh tiếp cận pháp lý quốc tế & Việt Nam", open: true, prompt: "Mỹ – Trung Quốc – Anh – Việt Nam về đầu ra AI", fast: "Trọng tâm vẫn xoay quanh dấu ấn sáng tạo của con người.", simple: "Không thể coi mọi thứ AI tạo ra đều mặc nhiên được bảo hộ.", example: "Kèm tuyên bố minh bạch ở cuối báo cáo.", img: EVIDENCE_IMG, cap: "Ảnh ma trận đối chiếu pháp lý" }
+          ],
+          compare: "Khai báo rõ ràng giúp bảo vệ người học trước rủi ro liêm chính học thuật.",
+          legalNote: "Minh bạch phạm vi dùng AI không làm giảm giá trị bài làm mà tăng độ tin cậy."
         },
         {
-          id: "bai-07",
-          code: "Bài 07",
-          title: "Thiết kế Infographic & truyền thông pháp luật",
-          kicker: "Bài thực hành 07",
-          seal: "🐨 Visual\nLaw",
-          badge: "Canva & Bố cục",
-          goal: "Chuyển hóa quy định/khái niệm thành sơ đồ trực quan dễ hiểu, bấm copy mã màu nhanh.",
-          tools: ["Canva", "Color System", "Typography"],
-          palette: ["#0284C7", "#E0F2FE", "#DB2777", "#0F2942"],
-          legalNote: "Tối giản hình thức không được cắt bỏ điều kiện áp dụng, ngoại lệ hoặc phạm vi điều chỉnh.",
-          deliverable: "Bảng mã màu copy nhanh + checklist kiểm duyệt pháp lý.",
-          selfReview: "Bố cục thoáng; cần kiểm tra cỡ chữ chú thích chân trang."
+          id: "bai-07", code: "Bài 07", title: "Thiết kế Infographic & truyền thông pháp luật", kicker: "Bài thực hành 07", seal: "🐨 Visual\nLaw",
+          goal: "Chuyển hóa quy định thành sơ đồ trực quan dễ hiểu nhưng không cắt bỏ điều kiện hay ngoại lệ.",
+          tools: ["Canva", "Typography", "Color System"],
+          tiers: [
+            { tag: "Bố cục", quote: "Phân cấp tiêu đề, thẻ tóm tắt & chú thích", open: true, prompt: "Kiểm tra độ tương phản & chữ trên mobile", fast: "Giữ tối đa 2–3 màu chủ đạo để dễ quét ý.", simple: "Đẹp nhưng phải đúng luật.", example: "Ghi rõ điều kiện áp dụng ở chân infographic.", img: EVIDENCE_IMG, cap: "Ảnh minh họa Infographic" }
+          ],
+          compare: "Tối giản hình thức có kiểm soát giúp người đọc nắm ý nhanh mà không sai lệch quy định.",
+          legalNote: "Không được lược bỏ ngoại lệ pháp lý chỉ để làm khung chữ ngắn gọn hơn."
         },
         {
-          id: "bai-08",
-          code: "Bài 08",
-          title: "Kịch bản & sản xuất video học thuật (5–7 phút)",
-          kicker: "Bài thực hành 08",
-          seal: "🦊 Video\nEssay",
-          badge: "Storyboard",
-          goal: "Dựng video 5–7 phút có nhịp lập luận rõ, bấm mở từng cảnh để xem ghi chú lồng tiếng.",
+          id: "bai-08", code: "Bài 08", title: "Kịch bản & sản xuất video học thuật (5–7 phút)", kicker: "Bài thực hành 08", seal: "🦊 Video\nEssay",
+          goal: "Dựng video 5–7 phút có nhịp lập luận chặt, lồng tiếng rõ, phụ đề chuẩn và danh mục nguồn.",
           tools: ["Storyboard", "CapCut", "Voiceover"],
-          scenes: [
-            { time: "00:00–01:00", title: "Mở bài & đặt vấn đề", note: "Nêu câu hỏi quyền tác giả với sản phẩm AI." },
-            { time: "01:00–03:30", title: "Khung pháp lý & so sánh", note: "Đối chiếu nguyên tắc sáng tạo của con người và góc nhìn quốc tế." },
-            { time: "03:30–05:30", title: "Rủi ro & kiểm chứng", note: "Phân tích tranh chấp, minh bạch nguồn và cơ chế kiểm soát." },
-            { time: "05:30–06:30", title: "Kết luận & nguồn trích", note: "Chốt thông điệp và hiển thị danh mục tài liệu." }
+          tiers: [
+            { tag: "00:00–02:00", quote: "Mở bài & khung pháp lý cơ bản", open: true, prompt: "Đặt vấn đề + đối chiếu quy định hiện hành", fast: "Giữ nhịp dẫn ngắn gọn, tránh đọc slide.", simple: "Mỗi cảnh 1 ý chính.", example: "Chèn chữ nổi cho điều khoản trọng tâm.", img: EVIDENCE_IMG, cap: "Ảnh storyboard phân cảnh" },
+            { tag: "02:00–06:30", quote: "Tranh chấp, so sánh quốc tế & kết luận", open: false, prompt: "Phân tích rủi ro + giải pháp + nguồn trích", fast: "Cân bằng âm lượng nhạc nền dưới lời thoại.", simple: "Cuối video luôn có khung nguồn tham khảo.", example: "Kiểm tra giấy phép nhạc nền trước khi đăng.", img: EVIDENCE_IMG, cap: "Ảnh checklist xuất video" }
           ],
-          legalNote: "Chú ý giấy phép sử dụng âm thanh, footage và trích dẫn nguồn khi xuất bản công khai.",
-          deliverable: "Storyboard bấm mở từng cảnh + checklist bản quyền.",
-          selfReview: "Nhịp chuyển cảnh ổn; cần rút gọn phần mở đầu."
+          compare: "Chia mốc thời gian và kiểm bản quyền trước khi xuất giúp video nộp đúng chuẩn.",
+          legalNote: "Chú ý giấy phép sử dụng âm thanh, footage và trích dẫn khi đăng công khai."
         },
         {
-          id: "bai-09",
-          code: "Bài 09",
-          title: "Xử lý dữ liệu, bảng tính & lập luận định lượng",
-          kicker: "Bài thực hành 09",
-          seal: "🐢 Dữ liệu\nSố",
-          badge: "Data Literacy",
-          goal: "Tổng hợp số liệu sạch, tự tính trung bình và nêu giới hạn thống kê.",
+          id: "bai-09", code: "Bài 09", title: "Xử lý dữ liệu, bảng tính & lập luận định lượng", kicker: "Bài thực hành 09", seal: "🐢 Dữ liệu\nSố",
+          goal: "Làm sạch số liệu, tính chỉ số cơ bản và nêu giới hạn thống kê khi lập luận chính sách.",
           tools: ["Sheets / Excel", "Calculator", "Charting"],
-          metrics: [
-            { label: "Mẫu A", value: 84 },
-            { label: "Mẫu B", value: 92 },
-            { label: "Mẫu C", value: 76 }
+          tiers: [
+            { tag: "Làm sạch", quote: "Loại trùng, chuẩn đơn vị & ghi cỡ mẫu", open: true, prompt: "Kiểm tra công thức trung bình & tỷ lệ", fast: "Luôn ghi rõ nguồn và thời điểm thu thập.", simple: "Số liệu không có bối cảnh dễ gây hiểu lầm.", example: "Ghi chú cỡ mẫu nhỏ ngay dưới biểu đồ.", img: EVIDENCE_IMG, cap: "Ảnh bảng tính & biểu đồ" }
           ],
-          legalNote: "Trong lập luận pháp lý – chính sách, số liệu thiếu bối cảnh dễ dẫn đến kết luận thiên lệch.",
-          deliverable: "Bảng chỉ số tự tính + ghi chú giới hạn mẫu.",
-          selfReview: "Công thức chuẩn; cần bổ sung nguồn gốc từng cột số liệu."
+          compare: "Trình bày kèm cỡ mẫu giúp lập luận định lượng chặt chẽ và tránh ngụy biện nhân quả.",
+          legalNote: "Trong lập luận pháp lý – chính sách, số liệu thiếu bối cảnh dễ dẫn đến kết luận lệch."
         },
         {
-          id: "bai-10",
-          code: "Bài 10",
-          title: "Tổng hợp Portfolio & tự đánh giá năng lực số",
-          kicker: "Bài thực hành 10",
-          seal: "🌈 Lời\nkết",
-          badge: "Capstone",
-          goal: "Kéo thanh tự đánh giá 5 tiêu chí và rà soát 3 khối phản tư cuối kỳ.",
-          tools: ["Digital Portfolio", "Rubric Self-Check", "Evidence Links"],
-          rubric: [
-            { name: "Quản lý hồ sơ & chứng cứ số", score: 88 },
-            { name: "Tra cứu & thẩm định nguồn (CRAAP)", score: 90 },
-            { name: "Prompting & kiểm soát AI", score: 86 },
-            { name: "Liêm chính học thuật & pháp lý", score: 94 },
-            { name: "Trình bày trực quan & đa phương tiện", score: 85 }
+          id: "bai-10", code: "Bài 10", title: "Tổng hợp Portfolio & tự đánh giá năng lực số", kicker: "Bài thực hành 10", seal: "🌈 Lời\nkết",
+          goal: "Rà soát sự nhất quán của cả 10 bài, gắn minh chứng hoàn chỉnh và lập kế hoạch nâng cấp.",
+          tools: ["Digital Portfolio", "Rubric", "Evidence Links"],
+          tiers: [
+            { tag: "Tổng kết", quote: "Từ thao tác hồ sơ đến tư duy phản biện AI", open: true, prompt: "Rà soát liên kết minh chứng & PDF nộp bài", fast: "Năng lực số bền vững nằm ở kỷ luật kiểm chứng.", simple: "Nêu rõ cả điểm mạnh lẫn phần cần sửa tiếp.", example: "Cập nhật thêm ảnh thật của từng bài trước hạn.", img: EVIDENCE_IMG, cap: "Ảnh rà soát bản nộp cuối" }
           ],
-          legalNote: "Hồ sơ năng lực đáng tin cậy phản ánh trung thực cả điểm mạnh lẫn phần đang hoàn thiện.",
-          deliverable: "Thang tự đánh giá kéo chỉnh được + tổng kết học phần.",
-          selfReview: "Cấu trúc mạch lạc; tiếp tục cập nhật liên kết sản phẩm cuối kỳ."
+          compare: "Hồ sơ phản tư trung thực và đồng bộ cấu trúc giúp người chấm theo dõi tiến bộ rõ ràng.",
+          legalNote: "Chịu trách nhiệm toàn diện về tính xác thực của minh chứng đính kèm."
         }
       ]
     };
 
-    const state = {
-      activeIndex: 0,
-      isTransitioning: false,
-      stepIdx: 0,
-      selectedQuery: "",
-      pledged: new Set([0]),
-      aiSlider: 34
-    };
-
+    const state = { active: 0, busy: false, step: 0, activeKw: 0, pledged: new Set([0]) };
     const $ = (id) => document.getElementById(id);
+    const toast = (m) => { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1700); };
 
-    function showToast(msg) {
-      const el = $("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
-    }
-
-    function buildRadarSvg(items) {
-      const cx = 125, cy = 115, rMax = 76;
-      const n = items.length;
-      const pt = (i, ratio) => {
-        const ang = -Math.PI / 2 + (2 * Math.PI * i) / n;
-        return [cx + Math.cos(ang) * rMax * ratio, cy + Math.sin(ang) * rMax * ratio];
-      };
-      const rings = [0.33, 0.66, 1].map((rv) =>
-        `<polygon points="${items.map((_, i) => pt(i, rv).join(",")).join(" ")}" fill="none" stroke="var(--border)" />`
-      );
-      const poly = items.map((it, i) => pt(i, it.val / 100).join(",")).join(" ");
-      const labels = items.map((it, i) => {
-        const [x, y] = pt(i, 1.24);
-        return `<text x="${x}" y="${y}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="600">${it.label}</text>`;
-      });
-      return `<svg width="250" height="230" viewBox="0 0 250 230">
-        ${rings.join("")}
-        <polygon points="${poly}" fill="rgba(2,132,199,0.22)" stroke="var(--accent)" stroke-width="2.2" />
-        ${labels.join("")}
-      </svg>`;
-    }
-
-    function buildDonutSvg(aiShare) {
-      const human = Math.max(0, Math.min(100, 100 - aiShare));
-      const r = 44, c = 2 * Math.PI * r, hLen = (human / 100) * c;
-      return `<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
-        <svg width="122" height="122" viewBox="0 0 122 122">
-          <circle cx="61" cy="61" r="${r}" fill="none" stroke="#818cf8" stroke-width="14" />
-          <circle cx="61" cy="61" r="${r}" fill="none" stroke="#ec4899" stroke-width="14"
-            stroke-dasharray="${hLen.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 61 61)" stroke-linecap="round" />
-          <text x="61" y="58" text-anchor="middle" fill="var(--text)" font-size="16" font-weight="700">${human}%</text>
-          <text x="61" y="74" text-anchor="middle" fill="var(--muted)" font-size="10">Con người</text>
-        </svg>
-        <div style="font-size:13.5px;line-height:1.75;">
-          <div><strong style="color:#ec4899;">Con người:</strong> ${human}%</div>
-          <div><strong style="color:#818cf8;">AI hỗ trợ:</strong> ${aiShare}%</div>
-        </div>
-      </div>`;
-    }
-
-    function renderSidebar() {
+    function renderNav() {
       const d = PORTFOLIO_DATA.student;
       $("studentAvatar").src = d.avatar;
       $("studentName").textContent = d.name;
       $("studentMeta").textContent = `${d.cohort} · ${d.school}`;
       $("courseLabel").textContent = d.course;
-
-      $("navList").innerHTML = PORTFOLIO_DATA.sections
-        .map((s, i) => `<button class="nav-btn ${i === state.activeIndex ? "active" : ""}" data-idx="${i}">
-          <span class="nav-code">${s.code}</span><span>${s.title}</span>
-        </button>`)
-        .join("");
-
-      $("navList").querySelectorAll(".nav-btn").forEach((b) =>
-        b.addEventListener("click", () => { goTo(Number(b.dataset.idx)); $("sidebar").classList.remove("open"); })
-      );
+      $("navList").innerHTML = PORTFOLIO_DATA.sections.map((s, i) =>
+        `<button class="nav-btn ${i === state.active ? "active" : ""}" data-i="${i}"><span class="nav-code">${s.code}</span><span>${s.title}</span></button>`
+      ).join("");
+      $("navList").querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { goTo(Number(b.dataset.i)); $("sidebar").classList.remove("open"); }));
     }
 
-    function renderSectionHtml(sec) {
-      const header = `<div class="hero-head">
-        <div><div class="kicker">${sec.kicker}${sec.badge ? " · " + sec.badge : ""}</div>
-        <h1 class="font-display lesson-title">${sec.title}</h1></div>
-        <div class="seal-badge">${sec.seal.replace(/\n/g, "<br>")}</div>
+    function tierHtml(t) {
+      return `<div class="tier-card ${t.open ? "open" : ""}">
+        <button class="tier-head">
+          <span class="tier-left"><span class="tier-tag">${t.tag}</span><span class="tier-quote">${t.quote}</span></span>
+          <span class="tier-right"><span class="tier-state">${t.open ? "Đang mở" : "Nhấn để mở"}</span><span class="tier-arrow">▾</span></span>
+        </button>
+        <div class="tier-collapse"><div class="tier-inner"><div class="tier-body">
+          <div class="prompt-strip">“${t.prompt}”</div>
+          <div class="reply-card">
+            <div class="reply-title">Phản hồi & kiểm chứng</div>
+            <p style="margin:0 0 6px;"><strong>Fast answer:</strong> ${t.fast}</p>
+            <p style="margin:0 0 6px;"><strong>Hiểu đơn giản:</strong> ${t.simple}</p>
+            <p style="margin:0;"><strong>Ví dụ / Lưu ý:</strong> ${t.example}</p>
+          </div>
+          <div class="evidence-frame"><img src="${t.img}" alt="${t.cap}" /><div class="evidence-cap"><span>${t.cap}</span><span>Thay link ảnh trong PORTFOLIO_DATA</span></div></div>
+        </div></div></div>
       </div>`;
-
-      if (sec.type === "intro") {
-        const d = PORTFOLIO_DATA.student;
-        return `${header}
-          <div class="grid-4">
-            ${d.stats.map((s) => `<div class="box" style="margin:0;text-align:center;">
-              <div class="font-cute" style="font-size:24px;font-weight:700;color:var(--accent);">${s.value}</div>
-              <div style="font-size:12px;color:var(--muted);">${s.label}</div>
-            </div>`).join("")}
-          </div>
-          <div class="grid-2" style="margin-top:16px;">
-            <div class="box"><h3>Lời mở đầu</h3><p>${d.intro}</p></div>
-            <div class="box" style="display:grid;place-items:center;">${buildRadarSvg(d.radar)}</div>
-          </div>`;
-      }
-
-      let extra = "";
-
-      if (sec.tree) {
-        const curStep = sec.stepsDetail[state.stepIdx] || sec.stepsDetail[0];
-        extra += `<div class="grid-2">
-          <div class="box">
-            <h3>Cây thư mục (bấm để xem ghi chú)</h3>
-            <div class="os-window">
-              <div class="os-bar"><span class="dot" style="background:#f87171;"></span><span class="dot" style="background:#fbbf24;"></span><span class="dot" style="background:#34d399;"></span><span>Documents</span></div>
-              ${sec.tree.map((r) => `<div class="tree-row" data-note="${r.note}">
-                <span>${r.name}</span><span class="status-pill ${r.cls}">${r.tag}</span>
-              </div>`).join("")}
-            </div>
-            <div id="treeNote" class="hint-strip" style="margin-top:10px;margin-bottom:0;">Nhấp vào từng dòng tệp để xem ghi chú.</div>
-          </div>
-          <div class="box">
-            <h3>Các bước thực hành (1–11)</h3>
-            <div class="step-strip">
-              ${sec.stepsDetail.map((st, i) => `<button class="step-pill ${i === state.stepIdx ? "active" : ""}" data-sidx="${i}">${st.num}</button>`).join("")}
-            </div>
-            <div class="reply-box"><strong>${curStep.title}:</strong> ${curStep.desc}</div>
-          </div>
-        </div>`;
-      }
-
-      if (sec.queries) {
-        extra += `<div class="box">
-          <h3>Ghép từ khóa & đánh giá nguồn</h3>
-          <div class="hint-strip">Bấm vào từng từ khóa để đưa vào ô tìm kiếm bên dưới.</div>
-          <div class="chip-row">${sec.queries.map((q) => `<button class="chip q-btn" data-q="${q.replace(/"/g, "&quot;")}">${q}</button>`).join("")}</div>
-          <input id="queryInput" value="${state.selectedQuery || sec.queries[0]}" style="width:100%;margin-top:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-soft);color:var(--text);" />
-          <div class="table-wrap" style="margin-top:12px;"><table>
-            <thead><tr><th>Tài liệu</th><th>Loại</th><th>Độ tin cậy</th><th>Ghi chú</th></tr></thead>
-            <tbody>${sec.sources.map((s) => `<tr><td><strong>${s.title}</strong></td><td>${s.type}</td><td>${"★".repeat(s.stars)}</td><td>${s.note}</td></tr>`).join("")}</tbody>
-          </table></div>
-        </div>`;
-      }
-
-      if (sec.accordions) {
-        extra += `<div class="box">
-          <h3>Thẻ Prompt mở/đóng</h3>
-          <div class="hint-strip">Nhấp vào từng thẻ để đóng/mở phản hồi và sao chép prompt.</div>
-          ${sec.accordions.map((a, i) => `<div class="acc-item ${a.open ? "open" : ""}" data-aidx="${i}">
-            <button class="acc-head"><span><span class="chip" style="margin-right:8px;">${a.tag}</span>${a.title}</span><span>▾</span></button>
-            <div class="acc-body">
-              <div class="hint-strip">“${a.prompt}”</div>
-              <div class="reply-box">${a.reply}</div>
-              <button class="btn copy-btn" data-copy="${a.prompt.replace(/"/g, "&quot;")}" style="margin-top:10px;">Copy prompt</button>
-            </div>
-          </div>`).join("")}
-        </div>`;
-      }
-
-      if (sec.tasks) {
-        const order = ["todo", "doing", "done"];
-        const label = { todo: "Chưa bắt đầu", doing: "Đang hoàn thành", done: "Hoàn thành đúng hạn" };
-        const pct = Math.round((sec.tasks.filter((t) => t.status === "done").length / sec.tasks.length) * 100);
-        extra += `<div class="box">
-          <h3>Bảng phân công (tiến độ hoàn thành: ${pct}%)</h3>
-          <div class="hint-strip">Chọn trạng thái trong ô để đổi màu và tự tính lại tiến độ.</div>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Nhiệm vụ</th><th>Mô tả</th><th>Hạn</th><th>Trạng thái</th></tr></thead>
-            <tbody>${sec.tasks.map((t, i) => {
-              const cls = t.status === "done" ? "status-done" : t.status === "doing" ? "status-doing" : "status-todo";
-              return `<tr><td>${t.task}</td><td>${t.desc}</td><td>${t.due}</td>
-                <td><button class="status-pill ${cls} task-btn" data-tidx="${i}" data-next="${order[(order.indexOf(t.status) + 1) % 3]}">${label[t.status]}</button></td></tr>`;
-            }).join("")}</tbody>
-          </table></div>
-        </div>`;
-      }
-
-      if (sec.contributions) {
-        extra += `<div class="box">
-          <h3>Tỷ lệ đóng góp AI vs. Con người</h3>
-          ${sec.contributions.map((c) => `<div class="contrib-row">
-            <div style="font-size:13px;margin-bottom:4px;"><strong>${c.label}</strong></div>
-            <div class="contrib-track">
-              <div class="contrib-ai" style="width:${c.ai}%;">AI ${c.ai}%</div>
-              <div class="contrib-me" style="width:${c.me}%;">Tôi ${c.me}%</div>
-            </div>
-          </div>`).join("")}
-          <div style="margin-top:14px;">
-            <label style="font-size:13px;font-weight:600;">Kéo thử tỷ lệ AI tổng thể: <span id="aiSliderVal">${state.aiSlider}%</span></label>
-            <input type="range" id="aiSlider" min="0" max="80" value="${state.aiSlider}" style="width:100%;margin:8px 0 12px;" />
-            <div id="donutWrap">${buildDonutSvg(state.aiSlider)}</div>
-          </div>
-        </div>`;
-      }
-
-      if (sec.pledges) {
-        extra += `<div class="box">
-          <h3>Cam kết sử dụng AI có trách nhiệm (${state.pledged.size}/${sec.pledges.length})</h3>
-          <div class="hint-strip">Nhấp “Cam kết” ở từng nguyên tắc.</div>
-          ${sec.pledges.map((p, i) => {
-            const ok = state.pledged.has(i);
-            return `<div class="acc-item" style="padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
-              <div><strong>${p.title}</strong><div style="font-size:13px;">${p.desc}</div><div style="font-size:12px;color:var(--pink);font-style:italic;">${p.sub}</div></div>
-              <button class="btn pledge-btn ${ok ? "primary" : ""}" data-pidx="${i}">${ok ? "Đã cam kết ✓" : "Cam kết"}</button>
-            </div>`;
-          }).join("")}
-        </div>`;
-      }
-
-      if (sec.palette) {
-        extra += `<div class="box"><h3>Bảng màu (bấm để copy HEX)</h3><div class="chip-row">${sec.palette.map((h) => `<button class="btn copy-btn" data-copy="${h}"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${h};margin-right:6px;"></span>${h}</button>`).join("")}</div></div>`;
-      }
-
-      if (sec.scenes) {
-        extra += `<div class="box"><h3>Storyboard phân cảnh</h3>${sec.scenes.map((s, i) => `<div class="acc-item ${i === 0 ? "open" : ""}">
-          <button class="acc-head"><span>${s.time} · ${s.title}</span><span>▾</span></button>
-          <div class="acc-body"><p>${s.note}</p></div>
-        </div>`).join("")}</div>`;
-      }
-
-      if (sec.metrics) {
-        const avg = (sec.metrics.reduce((a, b) => a + b.value, 0) / sec.metrics.length).toFixed(1);
-        extra += `<div class="box"><h3>Chỉ số mẫu (TB: ${avg})</h3><div class="grid-4">${sec.metrics.map((m) => `<div class="box" style="margin:0;text-align:center;"><strong>${m.value}</strong><div style="font-size:12px;color:var(--muted);">${m.label}</div></div>`).join("")}</div></div>`;
-      }
-
-      if (sec.rubric) {
-        extra += `<div class="box"><h3>Tự đánh giá 5 tiêu chí (kéo để chỉnh)</h3>${sec.rubric.map((r, i) => `<div style="margin-bottom:10px;">
-          <div style="display:flex;justify-content:space-between;font-size:13px;"><span>${r.name}</span><strong id="rubVal_${i}">${r.score}%</strong></div>
-          <input type="range" min="50" max="100" value="${r.score}" data-ridx="${i}" class="rub-range" style="width:100%;" />
-        </div>`).join("")}</div>`;
-      }
-
-      return `${header}
-        <div class="grid-2">
-          <div class="box"><h3>Mục tiêu</h3><p>${sec.goal}</p></div>
-          <div class="box"><h3>Công cụ</h3><div class="chip-row">${(sec.tools || []).map((t) => `<span class="chip">${t}</span>`).join("")}</div></div>
-        </div>
-        ${extra}
-        <div class="legal-note"><strong>Góc nhìn Luật:</strong> ${sec.legalNote}</div>
-        <div class="grid-2">
-          <div class="box"><h3>Sản phẩm đầu ra</h3><p>${sec.deliverable}</p></div>
-          <div class="box"><h3>Tự đánh giá</h3><p>${sec.selfReview}</p></div>
-        </div>`;
     }
 
-    function bindEvents() {
-      document.querySelectorAll(".tree-row").forEach((r) => r.addEventListener("click", () => { $("treeNote").textContent = r.dataset.note; }));
-      document.querySelectorAll(".step-pill").forEach((b) => b.addEventListener("click", () => { state.stepIdx = Number(b.dataset.sidx); renderImmediate(); }));
-      document.querySelectorAll(".q-btn").forEach((b) => b.addEventListener("click", () => { state.selectedQuery = b.dataset.q; if ($("queryInput")) $("queryInput").value = state.selectedQuery; showToast("Đã đưa truy vấn vào ô tìm"); }));
-      document.querySelectorAll(".acc-head").forEach((h) => h.addEventListener("click", () => h.parentElement.classList.toggle("open")));
-      document.querySelectorAll(".copy-btn").forEach((b) => b.addEventListener("click", () => { navigator.clipboard?.writeText(b.dataset.copy || ""); showToast("Đã sao chép"); }));
-      document.querySelectorAll(".task-btn").forEach((b) => b.addEventListener("click", () => {
-        PORTFOLIO_DATA.sections[state.activeIndex].tasks[Number(b.dataset.tidx)].status = b.dataset.next;
-        renderImmediate();
-      }));
-      const slider = $("aiSlider");
-      if (slider) slider.addEventListener("input", () => {
-        state.aiSlider = Number(slider.value);
-        $("aiSliderVal").textContent = `${state.aiSlider}%`;
-        $("donutWrap").innerHTML = buildDonutSvg(state.aiSlider);
-      });
-      document.querySelectorAll(".pledge-btn").forEach((b) => b.addEventListener("click", () => {
-        const idx = Number(b.dataset.pidx);
-        if (state.pledged.has(idx)) state.pledged.delete(idx); else state.pledged.add(idx);
-        renderImmediate();
-      }));
-      document.querySelectorAll(".rub-range").forEach((inp) => inp.addEventListener("input", () => {
-        const idx = Number(inp.dataset.ridx);
-        PORTFOLIO_DATA.sections[state.activeIndex].rubric[idx].score = Number(inp.value);
-        $(`rubVal_${idx}`).textContent = `${inp.value}%`;
-      }));
+    function renderSec(s) {
+      const head = `<div class="hero-head"><div><div class="kicker">${s.kicker}</div><h1 class="font-display lesson-title">${s.title}</h1></div><div class="seal-badge">${s.seal.replace(/\n/g, "<br>")}</div></div>`;
+      if (s.type === "intro") {
+        return `${head}<div class="grid-4">${s.stats.map((x) => `<div class="box" style="margin:0;text-align:center;"><div class="font-cute" style="font-size:26px;font-weight:700;color:var(--accent);">${x.value}</div><div style="font-size:12px;color:var(--muted);">${x.label}</div></div>`).join("")}</div><div class="box" style="margin-top:16px;"><h3 class="sec-h3">Giới thiệu</h3><p>${PORTFOLIO_DATA.student.intro}</p><p>${s.about}</p></div>`;
+      }
+
+      let out = `${head}<div class="grid-2"><div class="box"><h3 class="sec-h3">Mục tiêu</h3><p>${s.goal}</p></div><div class="box"><h3 class="sec-h3">Công cụ</h3><div class="chip-row" style="margin:0;">${(s.tools || []).map((t) => `<span class="chip">${t}</span>`).join("")}</div></div></div>`;
+
+      if (s.tree) {
+        out += `<h2 class="sec-h2">Sản phẩm cuối cùng & 11 bước</h2><div class="grid-2"><div class="os-window"><div class="os-bar"><span class="dot" style="background:#f87171;"></span><span class="dot" style="background:#fbbf24;"></span><span class="dot" style="background:#34d399;"></span><span>Documents</span></div>${s.tree.map((r) => `<div class="tree-row" style="padding-left:${14 + r.indent * 22}px;"><span>${r.name}</span><span class="pill ${r.cls}">${r.tag}</span></div>`).join("")}</div><div class="box" style="margin:0;"><div class="step-strip">${s.steps11.map((_, i) => `<button class="step-pill ${i === state.step ? "active" : ""}" data-s="${i}">${i + 1}</button>`).join("")}</div><div class="hint-strip" style="margin:0;"><strong>Bước ${state.step + 1}:</strong> ${s.steps11[state.step]}</div></div></div>`;
+      }
+
+      if (s.keywords) {
+        out += `<h2 class="sec-h2">Từ khóa & Bảng nguồn</h2><div class="box"><div class="chip-row">${s.keywords.map((k, i) => `<button class="chip kw-btn ${i === state.activeKw ? "active" : ""}" data-k="${i}">${k}</button>`).join("")}</div><div class="table-wrap"><table><thead><tr><th>STT</th><th>Tài liệu</th><th>Loại</th><th>Độ tin cậy</th><th>Đánh giá</th></tr></thead><tbody>${s.sourcesTable.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+      }
+
+      if (s.tasks) {
+        out += `<h2 class="sec-h2">Bảng phân công nhóm</h2><div class="box"><div class="table-wrap"><table><thead><tr><th>Nhiệm vụ</th><th>Mô tả</th><th>Hạn</th><th>Trạng thái</th></tr></thead><tbody>${s.tasks.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill ${r[3].includes("Hoàn") ? "pill-ok" : r[3].includes("Đang") ? "pill-warn" : "pill-pink"}">${r[3]}</span></td></tr>`).join("")}</tbody></table></div></div>`;
+      }
+
+      if (s.contrib) {
+        out += `<h2 class="sec-h2">Tỷ lệ đóng góp AI – Tôi</h2><div class="box">${s.contrib.map(([n, ai, me]) => `<div style="margin-bottom:10px;"><div style="font-size:13px;margin-bottom:4px;"><strong>${n}</strong></div><div style="display:flex;height:20px;border-radius:999px;overflow:hidden;"><div style="width:${ai}%;background:#818cf8;color:#fff;font-size:11px;display:grid;place-items:center;">AI ${ai}%</div><div style="width:${me}%;background:#ec4899;color:#fff;font-size:11px;display:grid;place-items:center;">Tôi ${me}%</div></div></div>`).join("")}</div>`;
+      }
+
+      if (s.pledges) {
+        out += `<h2 class="sec-h2">Cam kết cá nhân (${state.pledged.size}/${s.pledges.length})</h2><div class="box">${s.pledges.map((p, i) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed var(--border);"><span>${p}</span><button class="btn p-btn ${state.pledged.has(i) ? "primary" : ""}" data-p="${i}">${state.pledged.has(i) ? "Đã cam kết ✓" : "Cam kết"}</button></div>`).join("")}</div>`;
+      }
+
+      if (s.tiers) {
+        out += `<h2 class="sec-h2">Đối chiếu & Minh chứng 3 tầng</h2><div class="hint-strip">Nhấp vào từng thẻ để đóng/mở phản hồi và ảnh minh chứng.</div>` + s.tiers.map(tierHtml).join("");
+      }
+
+      if (s.compare) out += `<div class="compare-box"><strong>So sánh kết quả:</strong> ${s.compare}</div>`;
+      if (s.legalNote) out += `<div class="legal-note"><strong>Góc nhìn pháp lý:</strong> ${s.legalNote}</div>`;
+      return out;
     }
 
-    function renderImmediate() {
-      $("stage").innerHTML = renderSectionHtml(PORTFOLIO_DATA.sections[state.activeIndex]);
-      bindEvents();
-      const total = PORTFOLIO_DATA.sections.length - 1;
-      requestAnimationFrame(() => { $("progressFill").style.transform = `scale3d(${total > 0 ? state.activeIndex / total : 0}, 1, 1)`; });
+    function bind() {
+      document.querySelectorAll(".tier-head").forEach((h) => h.addEventListener("click", () => {
+        const card = h.parentElement;
+        card.classList.toggle("open");
+        const st = card.querySelector(".tier-state");
+        if (st) st.textContent = card.classList.contains("open") ? "Đang mở" : "Nhấn để mở";
+      }));
+      document.querySelectorAll(".step-pill").forEach((b) => b.addEventListener("click", () => { state.step = Number(b.dataset.s); draw(); }));
+      document.querySelectorAll(".kw-btn").forEach((b) => b.addEventListener("click", () => { state.activeKw = Number(b.dataset.k); navigator.clipboard?.writeText(b.textContent); toast("Đã sao chép từ khóa"); draw(); }));
+      document.querySelectorAll(".p-btn").forEach((b) => b.addEventListener("click", () => { const i = Number(b.dataset.p); state.pledged.has(i) ? state.pledged.delete(i) : state.pledged.add(i); draw(); }));
     }
 
-    function goTo(idx) {
-      const next = Math.max(0, Math.min(PORTFOLIO_DATA.sections.length - 1, idx));
-      if (next === state.activeIndex || state.isTransitioning) return;
-      state.isTransitioning = true;
-      state.stepIdx = 0;
-      const stage = $("stage");
-      stage.classList.add("is-leaving");
+    function draw() {
+      $("stage").innerHTML = renderSec(PORTFOLIO_DATA.sections[state.active]);
+      bind();
+      const t = PORTFOLIO_DATA.sections.length - 1;
+      requestAnimationFrame(() => { $("progressFill").style.transform = `scale3d(${t > 0 ? state.active / t : 0},1,1)`; });
+    }
+
+    function goTo(i) {
+      const next = Math.max(0, Math.min(PORTFOLIO_DATA.sections.length - 1, i));
+      if (next === state.active || state.busy) return;
+      state.busy = true; state.step = 0;
+      const st = $("stage"); st.classList.add("is-leaving");
       setTimeout(() => {
-        state.activeIndex = next;
-        renderSidebar();
-        renderImmediate();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        requestAnimationFrame(() => { stage.classList.remove("is-leaving"); state.isTransitioning = false; });
-      }, 190);
+        state.active = next; renderNav(); draw(); window.scrollTo({ top: 0, behavior: "smooth" });
+        requestAnimationFrame(() => { st.classList.remove("is-leaving"); state.busy = false; });
+      }, 180);
     }
 
-    $("btnPrev").addEventListener("click", () => goTo(state.activeIndex - 1));
-    $("btnNext").addEventListener("click", () => goTo(state.activeIndex + 1));
+    $("btnPrev").addEventListener("click", () => goTo(state.active - 1));
+    $("btnNext").addEventListener("click", () => goTo(state.active + 1));
     $("btnTheme").addEventListener("click", () => document.documentElement.classList.toggle("dark"));
     $("btnPrint").addEventListener("click", () => window.print());
     $("btnMenu").addEventListener("click", () => $("sidebar").classList.toggle("open"));
 
-    renderSidebar();
-    renderImmediate();
+    renderNav(); draw();
   </script>
 </body>
 </html>
