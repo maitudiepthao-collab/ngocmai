@@ -1,991 +1,1106 @@
 <!DOCTYPE html>
 <html lang="vi" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ngọc Mai • Portfolio Cute & 10 Bài Dự Án</title>
-    
-    <!-- Google Fonts: Quicksand (tròn trịa, cute) & Be Vietnam Pro (rõ ràng, chuẩn tiếng Việt) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Portfolio — Phùng Thị Ngọc Mai (K70A4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #eef7ff;
+      --bg-mid: #f7fbff;
+      --bg-bottom: #fdf2f8;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-soft: #f0f9ff;
+      --border: #cfe7fb;
+      --text: #0f2942;
+      --muted: #4b657d;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --pink: #db2777;
+      --pink-soft: #fce7f3;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --shadow: 0 10px 30px rgba(14, 116, 144, 0.07);
+    }
 
-    <!-- Cấu hình Tailwind -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['"Quicksand"', 'sans-serif'],
-                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
-                    },
-                    colors: {
-                        babyBlue: '#F0F9FF',
-                        skyLight: '#E0F2FE',
-                        skyMid: '#BAE6FD',
-                        skyAccent: '#38BDF8',
-                        navySoft: '#1E3A8A',
-                        butterYellow: '#FEF3C7',
-                        pastelPink: '#FCE7F3',
-                    },
-                    boxShadow: {
-                        'sticker': '0 8px 0 0 #BAE6FD',
-                        'sticker-sm': '0 4px 0 0 #BAE6FD',
-                        'sticker-dark': '0 8px 0 0 #1E293B',
-                        'sticker-dark-sm': '0 4px 0 0 #1E293B',
-                        'kawaii': '0 14px 30px -10px rgba(56, 189, 248, 0.28)',
-                    }
-                }
-            }
-        }
-    </script>
+    html.dark {
+      --bg-top: #091726;
+      --bg-mid: #0e2238;
+      --bg-bottom: #191830;
+      --surface: rgba(15, 34, 56, 0.84);
+      --surface-solid: #112942;
+      --surface-soft: #163352;
+      --border: #254b70;
+      --text: #e6f3ff;
+      --muted: #9bb8d3;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --pink: #f472b6;
+      --pink-soft: rgba(244, 114, 182, 0.16);
+      --ok-bg: rgba(34, 197, 94, 0.18);
+      --ok-text: #86efac;
+      --warn-bg: rgba(251, 191, 36, 0.18);
+      --warn-text: #fde68a;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
 
-    <style>
-        /* Nền chấm bi pastel dịu mắt */
-        body {
-            background-color: #F0F9FF;
-            background-image: radial-gradient(#BAE6FD 1.5px, transparent 1.5px);
-            background-size: 28px 28px;
-        }
-        .dark body {
-            background-color: #0F172A;
-            background-image: radial-gradient(#1E293B 1.5px, transparent 1.5px);
-            background-size: 28px 28px;
-        }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        /* Thanh cuộn xanh pastel */
-        ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb {
-            background: #7DD3FC;
-            border-radius: 9999px;
-            border: 3px solid #F0F9FF;
-        }
-        .dark ::-webkit-scrollbar-thumb {
-            background: #38BDF8;
-            border: 3px solid #0F172A;
-        }
+    .font-display { font-family: "Fraunces", Georgia, serif; }
+    .font-cute { font-family: "Quicksand", "Be Vietnam Pro", sans-serif; }
 
-        /* Sticker viền trắng dày kiểu kawaii */
-        .kawaii-sticker {
-            filter: drop-shadow(0 4px 6px rgba(30, 58, 138, 0.12));
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .kawaii-sticker:hover {
-            transform: scale(1.12) rotate(6deg);
-        }
+    /* Thanh tiến độ đọc GPU */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      z-index: 60;
+      background: transparent;
+      pointer-events: none;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scale3d(0, 1, 1);
+      background: linear-gradient(90deg, var(--accent), var(--pink));
+      will-change: transform;
+    }
 
-        /* Hiệu ứng animation lơ lửng & lắc lư */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(3deg); }
-        }
-        @keyframes float-slow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-15px) rotate(-4deg); }
-        }
-        @keyframes wiggle {
-            0%, 100% { transform: rotate(-3deg); }
-            50% { transform: rotate(3deg); }
-        }
-        @keyframes spin-slow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        .animate-float { animation: float 4s ease-in-out infinite; }
-        .animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
-        .animate-wiggle { animation: wiggle 2.5s ease-in-out infinite; }
-        .animate-spin-slow { animation: spin-slow 24s linear infinite; }
+    /* Layout 2 cột */
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
 
-        /* Scroll Reveal */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
 
-        /* Spotlight nhẹ theo chuột ở Hero */
-        .hero-spotlight {
-            pointer-events: none;
-            background: radial-gradient(460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(125, 211, 252, 0.35), transparent 60%);
-        }
-        .dark .hero-spotlight {
-            background: radial-gradient(460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.16), transparent 60%);
-        }
+    .avatar-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .avatar-wrap img {
+      width: 62px; height: 62px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 3px solid var(--surface-solid);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.16);
+      flex-shrink: 0;
+    }
 
-        /* Modal Popup */
-        .modal-backdrop { transition: opacity 0.3s ease; }
-        .modal-content { transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        .modal-open .modal-content { transform: scale(1) translateY(0); opacity: 1; }
-        .modal-closed .modal-content { transform: scale(0.92) translateY(20px); opacity: 0; }
+    .nav-group-label {
+      margin: 14px 6px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
 
-        /* Toast Notification */
-        #toast { transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    </style>
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 180ms ease, transform 180ms ease, color 180ms ease;
+    }
+    .nav-btn:hover { background: var(--accent-soft); transform: translate3d(3px, 0, 0); }
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.24);
+    }
+    .nav-code {
+      font-family: "Quicksand", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.85;
+      min-width: 34px;
+    }
+
+    .main-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 32px 34px;
+      box-shadow: var(--shadow);
+      min-height: 76vh;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    }
+    .btn:hover { transform: translate3d(0, -1px, 0); border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Chuyển mục mượt chuẩn GPU */
+    .stage {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .stage.is-leaving {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+    }
+
+    .hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 22px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .lesson-title {
+      margin: 4px 0 0;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.15;
+      font-style: italic;
+    }
+
+    .sticker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 2px solid #fff;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.14);
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      flex-shrink: 0;
+      animation: floatSticker 4.2s ease-in-out infinite;
+    }
+    @keyframes floatSticker {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+      50% { transform: translate3d(0, -4px, 0) rotate(1.5deg); }
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    .box {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .box h3 {
+      margin: 0 0 8px;
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--accent);
+    }
+    .box p { margin: 0 0 8px; line-height: 1.65; font-size: 14px; }
+    .box p:last-child { margin-bottom: 0; }
+
+    .legal-note {
+      background: var(--pink-soft);
+      border-left: 4px solid var(--pink);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .chip {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .step-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .step-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .step-num {
+      background: var(--accent);
+      color: #fff;
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      min-width: 22px; height: 22px;
+      border-radius: 999px;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    .status-pill {
+      display: inline-block;
+      border: 0;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status-done { background: var(--ok-bg); color: var(--ok-text); }
+    .status-doing { background: var(--warn-bg); color: var(--warn-text); }
+    .status-todo { background: var(--accent-soft); color: var(--muted); }
+
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px; bottom: 20px;
+      z-index: 80;
+      background: var(--text);
+      color: var(--surface-solid);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 200ms ease, transform 200ms ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .mobile-toggle { display: none; }
+
+    @media (max-width: 920px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        top: 0; left: 0; bottom: 0;
+        width: 285px;
+        max-height: 100vh;
+        border-radius: 0 24px 24px 0;
+        z-index: 70;
+        transform: translate3d(-105%, 0, 0);
+        transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .sidebar.open { transform: translate3d(0, 0, 0); }
+      .mobile-toggle { display: inline-flex; }
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .main-card { padding: 20px; }
+    }
+
+    @media print {
+      .sidebar, .topbar, .pager, .progress-bar, .toast { display: none !important; }
+      .shell { grid-template-columns: 1fr; padding: 0; }
+      .main-card { box-shadow: none; border: 0; }
+    }
+  </style>
 </head>
-<body class="text-[#1E3A8A] dark:text-[#E0F2FE] antialiased selection:bg-[#7DD3FC] selection:text-[#1E3A8A] transition-colors duration-300 overflow-x-hidden">
+<body>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 
-    <!-- ================= STICKER NỀN LƠ LỬNG ================= -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <!-- Đám mây cười góc trái -->
-        <svg class="absolute top-28 left-4 sm:left-12 w-24 text-white dark:text-[#1E293B] animate-float-slow kawaii-sticker opacity-90" viewBox="0 0 120 70" fill="none">
-            <path d="M30 55C18 55 10 46 13 35C15 27 23 23 30 25C35 12 52 7 66 15C73 12 84 18 87 27C98 27 106 36 103 45C101 51 94 55 85 55H30Z" fill="currentColor" stroke="#BAE6FD" stroke-width="4"/>
-            <circle cx="46" cy="36" r="2.8" fill="#1E3A8A"/>
-            <circle cx="72" cy="36" r="2.8" fill="#1E3A8A"/>
-            <path d="M55 41C57 44 61 44 63 41" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
-            <ellipse cx="40" cy="40" rx="4" ry="2.2" fill="#FCE7F3"/>
-            <ellipse cx="78" cy="40" rx="4" ry="2.2" fill="#FCE7F3"/>
-        </svg>
-
-        <!-- Ngôi sao vàng bơ góc phải -->
-        <svg class="absolute top-40 right-6 sm:right-16 w-12 animate-float kawaii-sticker" viewBox="0 0 64 64" fill="none">
-            <path d="M32 6L39.8 21.8L57.2 24.4L44.6 36.6L47.6 54L32 45.8L16.4 54L19.4 36.6L6.8 24.4L24.2 21.8L32 6Z" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
-        </svg>
-
-        <!-- Cầu vồng pastel góc dưới trái -->
-        <svg class="absolute bottom-24 left-6 w-20 animate-float-slow opacity-85 hidden sm:block kawaii-sticker" viewBox="0 0 100 60" fill="none">
-            <path d="M12 50C12 29 29 12 50 12C71 12 88 29 88 50" stroke="#7DD3FC" stroke-width="8" stroke-linecap="round"/>
-            <path d="M22 50C22 34.5 34.5 22 50 22C65.5 22 78 34.5 78 50" stroke="#FCE7F3" stroke-width="8" stroke-linecap="round"/>
-            <path d="M32 50C32 40 40 32 50 32C60 32 68 40 68 50" stroke="#FEF3C7" stroke-width="8" stroke-linecap="round"/>
-        </svg>
-
-        <!-- Ngôi sao nhỏ lấp lánh -->
-        <svg class="absolute bottom-36 right-10 w-8 animate-wiggle" viewBox="0 0 40 40" fill="none">
-            <path d="M20 4L23.5 16.5L36 20L23.5 23.5L20 36L16.5 23.5L4 20L16.5 16.5L20 4Z" fill="#BAE6FD" stroke="#FFFFFF" stroke-width="2.5"/>
-        </svg>
-    </div>
-
-    <!-- ================= PILL-SHAPED NAVBAR ================= -->
-    <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6 flex justify-center">
-        <div class="w-full max-w-5xl rounded-full px-5 sm:px-6 h-16 flex items-center justify-between bg-white/85 dark:bg-[#1E293B]/85 backdrop-blur-md border-2 border-[#BAE6FD] dark:border-[#334155] shadow-kawaii transition-all duration-300">
-            <!-- Logo Cute với icon gấu bông nhỏ -->
-            <a href="#" class="font-display font-bold text-xl text-[#1E3A8A] dark:text-[#E0F2FE] flex items-center gap-2 group">
-                <span class="w-9 h-9 rounded-full bg-[#E0F2FE] dark:bg-[#0F172A] border-2 border-[#7DD3FC] flex items-center justify-center group-hover:rotate-12 transition-transform">
-                    <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none">
-                        <circle cx="14" cy="14" r="6" fill="#BAE6FD" stroke="#1E3A8A" stroke-width="2.2"/>
-                        <circle cx="34" cy="14" r="6" fill="#BAE6FD" stroke="#1E3A8A" stroke-width="2.2"/>
-                        <circle cx="24" cy="26" r="14" fill="#E0F2FE" stroke="#1E3A8A" stroke-width="2.2"/>
-                        <circle cx="19" cy="24" r="2" fill="#1E3A8A"/>
-                        <circle cx="29" cy="24" r="2" fill="#1E3A8A"/>
-                        <ellipse cx="24" cy="29" rx="4" ry="2.8" fill="#FFFFFF"/>
-                        <circle cx="24" cy="28" r="1.5" fill="#1E3A8A"/>
-                        <circle cx="15" cy="28" r="2.2" fill="#FCE7F3"/>
-                        <circle cx="33" cy="28" r="2.2" fill="#FCE7F3"/>
-                    </svg>
-                </span>
-                <span id="nav-logo">Ngọc Mai</span>
-            </a>
-
-            <!-- Desktop Menu -->
-            <nav class="hidden md:flex items-center gap-1 text-sm font-bold text-[#1E3A8A] dark:text-[#BAE6FD]">
-                <a href="#about" class="px-3.5 py-2 rounded-full hover:bg-[#E0F2FE] dark:hover:bg-[#334155] transition-all">Giới thiệu</a>
-                <a href="#skills" class="px-3.5 py-2 rounded-full hover:bg-[#E0F2FE] dark:hover:bg-[#334155] transition-all">Kỹ năng</a>
-                <a href="#projects" class="px-3.5 py-2 rounded-full hover:bg-[#E0F2FE] dark:hover:bg-[#334155] transition-all">10 Bài Dự Án</a>
-                <a href="#timeline" class="px-3.5 py-2 rounded-full hover:bg-[#E0F2FE] dark:hover:bg-[#334155] transition-all">Hành trình</a>
-                <a href="#contact" class="px-3.5 py-2 rounded-full hover:bg-[#E0F2FE] dark:hover:bg-[#334155] transition-all">Liên hệ</a>
-            </nav>
-
-            <!-- Actions -->
-            <div class="flex items-center gap-2">
-                <button id="theme-toggle" aria-label="Chuyển đổi Sáng Tối" class="p-2.5 rounded-full bg-[#E0F2FE] dark:bg-[#0F172A] border-2 border-[#BAE6FD] dark:border-[#38BDF8]/50 text-[#1E3A8A] dark:text-[#7DD3FC] hover:scale-110 active:scale-95 transition-all">
-                    <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
-                    <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
-                </button>
-                <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-full bg-[#E0F2FE] dark:bg-[#0F172A] text-[#1E3A8A] dark:text-[#E0F2FE]">
-                    <i data-lucide="menu" class="w-4 h-4"></i>
-                </button>
-            </div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="avatar-wrap">
+        <img id="studentAvatar" alt="Ảnh đại diện" />
+        <div>
+          <div id="studentName" class="font-cute" style="font-weight:700;font-size:15px;"></div>
+          <div id="studentMeta" style="font-size:12px;color:var(--muted);"></div>
         </div>
+      </div>
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="md:hidden hidden fixed top-24 left-4 right-4 bg-white/95 dark:bg-[#1E293B]/95 backdrop-blur-lg rounded-3xl border-2 border-[#BAE6FD] dark:border-[#334155] shadow-xl p-5 space-y-2 z-50">
-            <a href="#about" class="block px-4 py-2.5 rounded-2xl font-display font-bold hover:bg-[#E0F2FE] dark:hover:bg-[#334155] mobile-link">Giới thiệu</a>
-            <a href="#skills" class="block px-4 py-2.5 rounded-2xl font-display font-bold hover:bg-[#E0F2FE] dark:hover:bg-[#334155] mobile-link">Kỹ năng</a>
-            <a href="#projects" class="block px-4 py-2.5 rounded-2xl font-display font-bold hover:bg-[#E0F2FE] dark:hover:bg-[#334155] mobile-link">10 Bài Dự Án</a>
-            <a href="#timeline" class="block px-4 py-2.5 rounded-2xl font-display font-bold hover:bg-[#E0F2FE] dark:hover:bg-[#334155] mobile-link">Hành trình</a>
-            <a href="#contact" class="block px-4 py-2.5 rounded-2xl font-display font-bold hover:bg-[#E0F2FE] dark:hover:bg-[#334155] mobile-link">Liên hệ</a>
+      <div class="nav-group-label">Mục lục hồ sơ</div>
+      <div id="navList"></div>
+    </aside>
+
+    <main class="main-card">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn mobile-toggle" id="btnMenu">☰ Mục lục</button>
+          <span id="courseLabel" style="font-size:12.5px;color:var(--muted);font-weight:600;"></span>
         </div>
-    </header>
+        <div class="toolbar-actions">
+          <button class="btn" id="btnTheme">Sáng / Tối</button>
+          <button class="btn primary" id="btnPrint">Xuất PDF</button>
+        </div>
+      </div>
 
-    <main class="relative z-10">
-        <!-- ================= HERO SECTION ================= -->
-        <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
-            <div id="spotlight" class="hero-spotlight absolute inset-0 z-0"></div>
+      <section class="stage" id="stage"></section>
 
-            <div class="max-w-5xl mx-auto px-5 sm:px-8 w-full relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    <!-- Cột chữ -->
-                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal">
-                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white dark:bg-[#1E293B] border-2 border-[#BAE6FD] dark:border-[#38BDF8]/50 text-[#0284C7] dark:text-[#7DD3FC] shadow-sticker-sm dark:shadow-sticker-dark-sm">
-                            <span class="text-base animate-wiggle">🐰</span>
-                            <span id="hero-badge"></span>
-                        </div>
-
-                        <div class="space-y-2">
-                            <h1 id="hero-name" class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1E3A8A] dark:text-white leading-tight tracking-tight"></h1>
-                            <p id="hero-role" class="font-display text-lg sm:text-2xl font-bold text-[#0284C7] dark:text-[#7DD3FC]"></p>
-                        </div>
-
-                        <p id="hero-description" class="text-base sm:text-lg text-[#1E3A8A]/85 dark:text-[#BAE6FD] leading-relaxed max-w-xl mx-auto lg:mx-0"></p>
-
-                        <!-- 2 Nút CTA kiểu sticker -->
-                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3">
-                            <a href="#projects" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#38BDF8] hover:bg-[#0EA5E9] text-white font-display font-bold text-base border-2 border-[#0284C7] shadow-sticker-sm active:translate-y-1 active:shadow-none transition-all">
-                                Xem 10 bài dự án
-                                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                            </a>
-                            <a href="#contact" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white dark:bg-[#1E293B] text-[#1E3A8A] dark:text-[#E0F2FE] font-display font-bold text-base border-2 border-[#BAE6FD] dark:border-[#38BDF8]/50 shadow-sticker-sm dark:shadow-sticker-dark-sm hover:bg-[#E0F2FE] dark:hover:bg-[#334155] active:translate-y-1 active:shadow-none transition-all">
-                                Liên hệ
-                                <i data-lucide="heart" class="w-4 h-4 text-pink-400 fill-pink-300"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Cột ảnh đại diện kèm tai thỏ & sticker động vật SVG -->
-                    <div class="lg:col-span-5 flex justify-center reveal" style="transition-delay: 150ms;">
-                        <div class="relative w-72 sm:w-80 h-72 sm:h-80 flex items-center justify-center">
-                            <!-- Vòng tròn nét đứt xoay chậm -->
-                            <div class="absolute inset-2 rounded-full border-4 border-dashed border-[#7DD3FC] dark:border-[#38BDF8]/60 animate-spin-slow"></div>
-
-                            <!-- Đôi tai thỏ cute phía trên khung ảnh -->
-                            <div class="absolute -top-6 left-1/2 -translate-x-1/2 flex gap-8 z-0">
-                                <div class="w-10 h-20 rounded-full bg-white border-4 border-[#BAE6FD] -rotate-12 flex items-center justify-center shadow-sm">
-                                    <div class="w-4 h-12 rounded-full bg-[#FCE7F3]"></div>
-                                </div>
-                                <div class="w-10 h-20 rounded-full bg-white border-4 border-[#BAE6FD] rotate-12 flex items-center justify-center shadow-sm">
-                                    <div class="w-4 h-12 rounded-full bg-[#FCE7F3]"></div>
-                                </div>
-                            </div>
-
-                            <!-- Khung ảnh tròn bo góc mềm -->
-                            <div class="relative z-10 w-56 sm:w-64 h-56 sm:h-64 rounded-[3rem] overflow-hidden border-[6px] border-white dark:border-[#1E293B] shadow-kawaii bg-[#E0F2FE]">
-                                <img id="hero-avatar" src="" alt="Phùng Thị Ngọc Mai" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/500x500/BAE6FD/1E3A8A?text=Ngoc+Mai'">
-                            </div>
-
-                            <!-- Sticker Bé Gấu Bông Xanh góc dưới trái -->
-                            <div class="absolute -bottom-2 -left-3 z-20 w-20 h-20 kawaii-sticker animate-float">
-                                <svg viewBox="0 0 80 80" fill="none">
-                                    <circle cx="20" cy="22" r="10" fill="#BAE6FD" stroke="#FFFFFF" stroke-width="4"/>
-                                    <circle cx="60" cy="22" r="10" fill="#BAE6FD" stroke="#FFFFFF" stroke-width="4"/>
-                                    <circle cx="40" cy="42" r="26" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="4"/>
-                                    <circle cx="30" cy="39" r="3.2" fill="#1E3A8A"/>
-                                    <circle cx="50" cy="39" r="3.2" fill="#1E3A8A"/>
-                                    <ellipse cx="40" cy="47" rx="8" ry="6" fill="#FFFFFF"/>
-                                    <circle cx="40" cy="45" r="2.8" fill="#1E3A8A"/>
-                                    <circle cx="24" cy="46" r="4" fill="#FCE7F3"/>
-                                    <circle cx="56" cy="46" r="4" fill="#FCE7F3"/>
-                                </svg>
-                            </div>
-
-                            <!-- Sticker Chú Vịt Con Vàng Bơ góc trên phải -->
-                            <div class="absolute top-6 -right-3 z-20 w-16 h-16 kawaii-sticker animate-float-slow">
-                                <svg viewBox="0 0 64 64" fill="none">
-                                    <circle cx="32" cy="36" r="20" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="4"/>
-                                    <path d="M27 17C27 12 31 11 33 16" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
-                                    <circle cx="25" cy="33" r="2.5" fill="#1E3A8A"/>
-                                    <circle cx="39" cy="33" r="2.5" fill="#1E3A8A"/>
-                                    <ellipse cx="32" cy="39" rx="5.5" ry="3.2" fill="#FDBA74"/>
-                                    <circle cx="20" cy="39" r="3" fill="#FCE7F3"/>
-                                    <circle cx="44" cy="39" r="3" fill="#FCE7F3"/>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= ABOUT SECTION ================= -->
-        <section id="about" class="py-20 px-5 sm:px-8 relative">
-            <div class="max-w-5xl mx-auto relative">
-                <!-- Sticker Bé Mèo Lười ngồi trên mép card -->
-                <div class="hidden sm:block absolute -top-11 right-10 z-20 w-24 h-20 kawaii-sticker animate-wiggle">
-                    <svg viewBox="0 0 100 80" fill="none">
-                        <path d="M20 40L26 16L42 28H58L74 16L80 40C80 58 67 68 50 68C33 68 20 58 20 40Z" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="4" stroke-linejoin="round"/>
-                        <path d="M29 27L32 21L38 26" fill="#FCE7F3"/>
-                        <path d="M71 27L68 21L62 26" fill="#FCE7F3"/>
-                        <path d="M35 45C37 42 41 42 43 45" stroke="#1E3A8A" stroke-width="2.8" stroke-linecap="round"/>
-                        <path d="M57 45C59 42 63 42 65 45" stroke="#1E3A8A" stroke-width="2.8" stroke-linecap="round"/>
-                        <circle cx="50" cy="50" r="2.2" fill="#F9A8D4"/>
-                        <path d="M46 54C48 56 52 56 54 54" stroke="#1E3A8A" stroke-width="2.2" stroke-linecap="round"/>
-                    </svg>
-                </div>
-
-                <div class="rounded-3xl bg-white dark:bg-[#1E293B] border-2 border-[#BAE6FD] dark:border-[#334155] shadow-sticker dark:shadow-sticker-dark p-7 sm:p-12 reveal">
-                    <div class="text-center max-w-2xl mx-auto space-y-4">
-                        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#E0F2FE] dark:bg-[#0F172A] text-[#0284C7] dark:text-[#7DD3FC]">
-                            <i data-lucide="smile" class="w-4 h-4"></i>
-                            Về mình một chút
-                        </span>
-                        <h2 class="font-display text-3xl sm:text-4xl font-bold">Giới thiệu bản thân</h2>
-                        <p id="about-summary" class="text-[#1E3A8A]/85 dark:text-[#BAE6FD] leading-relaxed text-base sm:text-lg whitespace-pre-line pt-2"></p>
-                    </div>
-
-                    <!-- Thẻ thống kê -->
-                    <div id="about-stats" class="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-10"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= SKILLS SECTION ================= -->
-        <section id="skills" class="py-20 px-5 sm:px-8">
-            <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-12 reveal">
-                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#E0F2FE] dark:bg-[#1E293B] text-[#0284C7] dark:text-[#7DD3FC]">
-                        <i data-lucide="wand-2" class="w-4 h-4"></i>
-                        Túi đồ nghề cute
-                    </span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Kỹ năng & Công cụ</h2>
-                </div>
-
-                <div id="skills-container" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-            </div>
-        </section>
-
-        <!-- ================= PROJECTS SECTION (ĐÚNG 10 BÀI) ================= -->
-        <section id="projects" class="py-20 px-5 sm:px-8">
-            <div class="max-w-6xl mx-auto">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
-                    <div>
-                        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#E0F2FE] dark:bg-[#1E293B] text-[#0284C7] dark:text-[#7DD3FC]">
-                            <i data-lucide="folder-heart" class="w-4 h-4"></i>
-                            Bộ sưu tập học tập
-                        </span>
-                        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3 flex items-center gap-2">
-                            10 Bài Dự Án
-                            <span class="text-2xl animate-bounce">🧸</span>
-                        </h2>
-                        <p class="text-sm sm:text-base text-[#1E3A8A]/75 dark:text-[#BAE6FD]/80 mt-1">
-                            6 bài đầu đã điền sẵn • 4 bài cuối (Bài 7–10) là khung sẵn để bạn tự cập nhật!
-                        </p>
-                    </div>
-
-                    <!-- Bộ lọc danh mục -->
-                    <div id="project-filters" class="flex flex-wrap gap-2"></div>
-                </div>
-
-                <!-- Grid 10 bài: 1 cột mobile, 2 cột tablet/desktop để dễ đọc -->
-                <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
-            </div>
-        </section>
-
-        <!-- ================= TIMELINE SECTION ================= -->
-        <section id="timeline" class="py-20 px-5 sm:px-8">
-            <div class="max-w-4xl mx-auto">
-                <div class="text-center mb-14 reveal">
-                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#E0F2FE] dark:bg-[#1E293B] text-[#0284C7] dark:text-[#7DD3FC]">
-                        <i data-lucide="compass" class="w-4 h-4"></i>
-                        Chặng đường
-                    </span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Hành trình của Mai</h2>
-                </div>
-
-                <div id="timeline-container" class="relative border-l-4 border-dashed border-[#7DD3FC] dark:border-[#38BDF8]/50 ml-4 sm:ml-6 pl-8 sm:pl-10 space-y-8 reveal"></div>
-            </div>
-        </section>
-
-        <!-- ================= CONTACT SECTION ================= -->
-        <section id="contact" class="py-20 px-5 sm:px-8">
-            <div class="max-w-4xl mx-auto relative">
-                <!-- Sticker Chim Cánh Cụt nhỏ góc trái -->
-                <div class="hidden sm:block absolute -top-10 left-8 z-20 w-20 h-20 kawaii-sticker animate-float">
-                    <svg viewBox="0 0 80 80" fill="none">
-                        <ellipse cx="40" cy="44" rx="22" ry="26" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="4"/>
-                        <ellipse cx="40" cy="49" rx="14" ry="18" fill="#FFFFFF"/>
-                        <circle cx="33" cy="34" r="2.6" fill="#1E3A8A"/>
-                        <circle cx="47" cy="34" r="2.6" fill="#1E3A8A"/>
-                        <ellipse cx="40" cy="39" rx="5" ry="3" fill="#FDBA74"/>
-                        <circle cx="27" cy="39" r="3" fill="#FCE7F3"/>
-                        <circle cx="53" cy="39" r="3" fill="#FCE7F3"/>
-                        <ellipse cx="32" cy="69" rx="5" ry="3" fill="#FDBA74"/>
-                        <ellipse cx="48" cy="69" rx="5" ry="3" fill="#FDBA74"/>
-                    </svg>
-                </div>
-
-                <div class="rounded-3xl bg-[#E0F2FE] dark:bg-[#1E293B] border-2 border-[#7DD3FC] dark:border-[#38BDF8]/50 shadow-sticker dark:shadow-sticker-dark p-8 sm:p-14 text-center relative overflow-hidden reveal">
-                    <span class="text-4xl inline-block mb-3 animate-bounce">💌</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#1E3A8A] dark:text-white">Cùng kết nối nhé!</h2>
-                    <p class="text-[#1E3A8A]/85 dark:text-[#BAE6FD] mt-3 max-w-lg mx-auto text-base sm:text-lg">
-                        Mình rất vui khi được làm quen, trao đổi bài vở hoặc hợp tác trong các dự án truyền thông, sự kiện dễ thương.
-                    </p>
-
-                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-                        <div class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-white dark:bg-[#0F172A] border-2 border-[#BAE6FD] dark:border-[#334155] font-semibold text-sm sm:text-base">
-                            <i data-lucide="mail" class="w-5 h-5 text-[#0284C7] dark:text-[#7DD3FC]"></i>
-                            <span id="contact-email"></span>
-                        </div>
-                        <button id="copy-email-btn" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#38BDF8] hover:bg-[#0EA5E9] text-white font-display font-bold text-sm sm:text-base border-2 border-[#0284C7] shadow-sticker-sm active:translate-y-1 active:shadow-none transition-all">
-                            <i data-lucide="copy" class="w-4 h-4"></i>
-                            Copy Email
-                        </button>
-                    </div>
-
-                    <div id="social-links" class="mt-10 flex flex-wrap items-center justify-center gap-3"></div>
-                </div>
-            </div>
-        </section>
+      <div class="pager">
+        <button class="btn" id="btnPrev">← Mục trước</button>
+        <button class="btn primary" id="btnNext">Mục tiếp theo →</button>
+      </div>
     </main>
+  </div>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="py-10 text-center text-sm font-semibold text-[#1E3A8A]/80 dark:text-[#BAE6FD]/75">
-        <p class="flex items-center justify-center gap-1.5 flex-wrap">
-            <span>🐻</span>
-            Made with <span class="text-sky-400 text-base">💙</span> by <span id="footer-name" class="font-display font-bold text-[#1E3A8A] dark:text-white">Phùng Thị Ngọc Mai</span> • <span id="current-year"></span>
-            <span>🐰</span>
-        </p>
-    </footer>
+  <div class="toast" id="toast"></div>
 
-    <!-- ================= MODAL CHI TIẾT DỰ ÁN ================= -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden modal-closed" role="dialog" aria-modal="true">
-        <div id="modal-backdrop" class="modal-backdrop absolute inset-0 bg-[#1E3A8A]/45 backdrop-blur-sm opacity-0"></div>
-        
-        <div class="relative z-10 flex items-center justify-center min-h-screen p-4 sm:p-6">
-            <div class="modal-content w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#1E293B] border-4 border-[#BAE6FD] dark:border-[#38BDF8]/60 shadow-2xl">
-                <button id="modal-close" aria-label="Đóng" class="sticky top-4 float-right mr-4 mt-4 z-20 p-2 rounded-full bg-white/95 dark:bg-[#0F172A]/95 text-[#1E3A8A] dark:text-[#E0F2FE] border-2 border-[#BAE6FD] dark:border-[#38BDF8]/50 hover:bg-[#38BDF8] hover:text-white transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+  <script>
+    // =========================================================================
+    // SỬA NỘI DUNG Ở ĐÂY — Toàn bộ dữ liệu Portfolio, 10 bài & minh chứng
+    // =========================================================================
+    const PORTFOLIO_DATA = {
+      student: {
+        name: "Phùng Thị Ngọc Mai",
+        cohort: "K70A4",
+        school: "Trường Đại học Luật – ĐHQGHN",
+        course: "Nhập môn Công nghệ số & Ứng dụng Trí tuệ nhân tạo",
+        avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
+        intro:
+          "Hồ sơ này tổng hợp 10 bài thực hành theo hướng gắn kỹ năng số và AI tạo sinh với kỷ luật lập luận, kiểm chứng nguồn và trách nhiệm nghề nghiệp của sinh viên Luật.",
+        goals: [
+          "Tổ chức hồ sơ số, chứng cứ điện tử và phiên bản làm việc minh bạch.",
+          "Phân biệt rõ văn bản pháp luật, nguồn học thuật gốc và đầu ra suy diễn từ AI.",
+          "Giữ vững liêm chính học thuật, quyền tác giả và khả năng tự phản biện."
+        ],
+        stats: [
+          { label: "Bài thực hành", value: 10, suffix: "/10" },
+          { label: "Tiêu chí CRAAP", value: 5, suffix: " bước" },
+          { label: "Hệ thống luật đối chiếu", value: 4, suffix: " nước" },
+          { label: "Cam kết AI", value: 6, suffix: " điều" }
+        ]
+      },
+      sections: [
+        {
+          id: "intro",
+          code: "Mở đầu",
+          title: "Lời mở đầu & Định hướng",
+          kicker: "Digital Portfolio · K70A4",
+          sticker: "🐰 Thỏ hồ sơ",
+          type: "intro"
+        },
+        {
+          id: "bai-01",
+          code: "Bài 01",
+          title: "Quản lý tệp tin, thư mục & kỷ luật hồ sơ số",
+          kicker: "Bài thực hành 01",
+          sticker: "🐻 Gấu lưu trữ",
+          badge: "Hồ sơ & Chứng cứ số",
+          goal: "Thiết lập cây thư mục chuẩn, quy tắc đặt tên bất biến, sao lưu/khôi phục và bảo toàn siêu dữ liệu.",
+          tools: ["File Explorer / Finder", "Cloud Drive", "Version Log"],
+          steps: [
+            "Tạo thư mục gốc theo học kỳ, mã môn và lớp K70A4.",
+            "Tách riêng 4 ngăn: 01_NguonGoc, 02_BanNhap, 03_MinhChung, 04_NopChinhThuc.",
+            "Áp dụng quy ước đặt tên kèm ngày YYYYMMDD và mã phiên bản (v1, v2, final).",
+            "Kiểm tra khôi phục từ thùng rác, đối chiếu bản sao và lưu nhật ký thay đổi."
+          ],
+          tableHeaders: ["Hạng mục", "Quy ước áp dụng", "Lý do thực hiện"],
+          tableRows: [
+            ["Tên tệp", "K70A4_Bai01_20261227_v2.pdf", "Tránh trùng lặp và nhầm bản nháp"],
+            ["Bản gốc", "Khóa chỉ đọc / sao lưu đám mây", "Ngăn sửa đè lên tài liệu đối chiếu"],
+            ["Minh chứng", "Ảnh chụp có thời gian + URL", "Phục vụ giải trình khi cần"]
+          ],
+          legalNote:
+            "Trong thực hành pháp lý, mất lịch sử phiên bản hoặc sửa đè bản gốc có thể làm suy giảm độ tin cậy của tài liệu điện tử.",
+          deliverable: "Cây thư mục chuẩn, bảng quy ước đặt tên và ảnh chụp minh chứng.",
+          selfReview: "Đã thống nhất đặt tên; cần bổ sung ảnh chụp nhật ký đồng bộ đa thiết bị."
+        },
+        {
+          id: "bai-02",
+          code: "Bài 02",
+          title: "Chiến lược tra cứu & thẩm định nguồn học thuật",
+          kicker: "Bài thực hành 02",
+          sticker: "🐱 Mèo tra cứu",
+          badge: "CRAAP & Nguồn luật",
+          goal: "Xây dựng chuỗi truy vấn có kiểm soát và đánh giá độ tin cậy theo 5 tiêu chí CRAAP.",
+          tools: ["Google Scholar", "VNU-LIC", "Toán tử tìm kiếm"],
+          queries: [
+            '"copyright" "generative AI" filetype:pdf',
+            'site:gov.vn "quyền tác giả" "trí tuệ nhân tạo"',
+            '("property restitution" OR "revendication") civil law'
+          ],
+          steps: [
+            "Tách khái niệm cốt lõi, thuật ngữ pháp lý tương đương và từ khóa mở rộng.",
+            "Ghép ngoặc kép, OR, filetype:pdf và giới hạn tên miền để lọc nhiễu.",
+            "Phân tầng văn bản QPPL, án lệ, bình luận khoa học và báo cáo quốc tế.",
+            "Chấm điểm CRAAP (Currency, Relevance, Authority, Accuracy, Purpose) trước khi trích."
+          ],
+          tableHeaders: ["Nhóm nguồn", "Ví dụ sử dụng", "Mức ưu tiên viện dẫn"],
+          tableRows: [
+            ["Văn bản gốc / hợp nhất", "Luật SHTT, nghị định, thông tư", "Cao nhất (căn cứ pháp lý)"],
+            ["Tạp chí / sách chuyên khảo", "Bài bình luận, chuyên khảo ĐHQGHN", "Cao (lập luận học thuật)"],
+            ["Tổng hợp từ AI", "Gợi ý từ khóa ban đầu", "Không dùng làm nguồn cuối"]
+          ],
+          legalNote:
+            "Không lấy câu trả lời của AI làm căn cứ pháp lý; luôn kiểm tra hiệu lực, sửa đổi bổ sung và văn bản gốc.",
+          deliverable: "Bộ từ khóa chuẩn, bảng đánh giá CRAAP và danh mục tài liệu đã kiểm chứng.",
+          selfReview: "Cân bằng nguồn trong nước và quốc tế; cần rà soát lại năm xuất bản của 2 tài liệu."
+        },
+        {
+          id: "bai-03",
+          code: "Bài 03",
+          title: "Kỹ thuật viết Prompt cho tư duy pháp lý",
+          kicker: "Bài thực hành 03",
+          sticker: "🐥 Vịt prompt",
+          badge: "Prompt Engineering",
+          goal: "Viết câu lệnh có vai trò, ngữ cảnh, phạm vi giới hạn và cơ chế buộc AI tự chỉ ra điểm chưa chắc.",
+          tools: ["LLM Workspace", "Prompt Checklist", "Source Check"],
+          promptWeak: "Tóm tắt luật bản quyền AI cho tôi.",
+          promptStrong:
+            "Bạn là trợ lý nghiên cứu pháp lý. Chỉ dựa trên đoạn trích đính kèm, hãy liệt kê 3 tranh cãi về quyền tác giả với sản phẩm AI. Nếu thiếu căn cứ điều luật, ghi rõ [Cần kiểm chứng], không suy diễn.",
+          steps: [
+            "Xác định vai trò, bối cảnh vấn đề và đối tượng tiếp nhận.",
+            "Khóa chặt phạm vi dữ liệu để hạn chế 'ảo giác pháp lý' (bịa điều luật, án lệ).",
+            "Yêu cầu tách bạch phần có căn cứ và phần cần kiểm chứng thủ công.",
+            "Đối chiếu từng luận điểm với văn bản gốc trước khi đưa vào bài."
+          ],
+          legalNote:
+            "Rủi ro lớn nhất của AI trong ngành Luật là bịa số điều, trích sai hiệu lực hoặc đồng nhất ý kiến bình luận với quy định bắt buộc.",
+          deliverable: "Cặp prompt cơ bản/tối ưu, nhật ký sửa lỗi và mẫu kiểm chứng đầu ra.",
+          selfReview: "Giảm rõ tình trạng trả lời lan man; cần thêm ví dụ tình huống tranh chấp cụ thể."
+        },
+        {
+          id: "bai-04",
+          code: "Bài 04",
+          title: "Hợp tác nhóm trực tuyến & kiểm soát tiến độ",
+          kicker: "Bài thực hành 04",
+          sticker: "🐧 Chim cánh cụt",
+          badge: "Điều phối nhóm",
+          goal: "Vận hành bảng phân công minh bạch, bám mốc hạn trung gian và chốt trách nhiệm từng khâu.",
+          tools: ["Google Sheets", "Docs/Slides chung", "Checklist"],
+          tasks: [
+            { task: "Khung đề cương & vấn đề pháp lý", owner: "Nhóm trưởng", due: "04/12", status: "done" },
+            { task: "Đối chiếu nguồn & trích dẫn", owner: "Thành viên 2", due: "06/12", status: "done" },
+            { task: "Soạn kịch bản & lời thoại", owner: "Ngọc Mai", due: "08/12", status: "doing" },
+            { task: "Dựng video & phụ đề", owner: "Thành viên 4", due: "11/12", status: "todo" }
+          ],
+          steps: [
+            "Chia đầu việc theo năng lực và thời lượng thực tế của từng thành viên.",
+            "Đặt hạn nội bộ trước hạn nộp chính thức ít nhất 48 giờ để rà soát chéo.",
+            "Bấm vào nhãn trạng thái ngay trên bảng để cập nhật tiến độ trực quan.",
+            "Lưu biên bản góp ý cuối trước khi khóa bản nộp."
+          ],
+          legalNote:
+            "Phân định rõ khâu soạn thảo, kiểm nguồn và phê duyệt giúp tránh đùn đẩy trách nhiệm khi xảy ra sai sót.",
+          deliverable: "Bảng phân công tương tác, lịch mốc hạn và biên bản rà soát chéo.",
+          selfReview: "Tiến độ bám sát; cần chuẩn hóa cách ghi chú sửa đổi trên tài liệu chung."
+        },
+        {
+          id: "bai-05",
+          code: "Bài 05",
+          title: "AI tạo sinh trong nghiên cứu & nội dung số",
+          kicker: "Bài thực hành 05",
+          sticker: "☁️ Mây sáng tạo",
+          badge: "Gen AI & Biên tập",
+          goal: "Định lượng tỷ lệ đóng góp giữa con người và AI, giữ văn phong và tư duy phản biện cá nhân.",
+          tools: ["Gen AI", "Editor Review", "Contribution Log"],
+          aiShareDefault: 34,
+          steps: [
+            "Tự xác định luận điểm cốt lõi và cấu trúc lập luận trước khi mở công cụ AI.",
+            "Dùng AI gợi ý cách diễn đạt hoặc phác thảo khung trình bày.",
+            "Biên tập lại toàn bộ câu chữ, thuật ngữ và dẫn chiếu theo chuẩn môn học.",
+            "Kéo thanh trượt mô phỏng tỷ lệ đóng góp để ghi nhận mức độ hỗ trợ."
+          ],
+          legalNote:
+            "Mức độ kiểm soát và sáng tạo của con người là điểm mấu chốt khi đánh giá tính nguyên bản của sản phẩm.",
+          deliverable: "Mô phỏng tỷ lệ Người – AI, bản nháp đối chiếu và ghi chú biên tập.",
+          selfReview: "Giữ được chủ động ở khâu lập luận; cần ghi rõ hơn nguồn tài nguyên minh họa."
+        },
+        {
+          id: "bai-06",
+          code: "Bài 06",
+          title: "Liêm chính học thuật, đạo đức AI & quyền tác giả",
+          kicker: "Bài thực hành 06",
+          sticker: "🦉 Cú liêm chính",
+          badge: "Pháp lý & Đạo đức",
+          goal: "Phân tích ranh giới liêm chính, tranh luận quyền tác giả với AI và cam kết 6 nguyên tắc cá nhân.",
+          tools: ["Comparative Matrix", "Disclosure Note", "Pledge"],
+          pledges: [
+            "Minh bạch: Khai báo rõ khâu có sử dụng AI trong bài nộp.",
+            "Hỗ trợ, không thay thế: Tự viết luận điểm và kết luận cốt lõi.",
+            "Kiểm chứng: Không viện dẫn số liệu/điều luật chưa đối chiếu nguồn gốc.",
+            "Tôn trọng quyền tác giả: Không sao chép trái phép tài liệu có bảo hộ.",
+            "Bảo mật dữ liệu: Không đưa hồ sơ mật hoặc thông tin cá nhân nhạy cảm lên AI.",
+            "Chịu trách nhiệm cuối: Chấp nhận mọi hệ quả học thuật/pháp lý của bản nộp."
+          ],
+          steps: [
+            "Liệt kê toàn bộ công cụ và khâu có sự tham gia của AI.",
+            "Đối chiếu tranh luận về chủ thể sáng tạo giữa các hệ thống pháp luật (Mỹ, Anh, Trung Quốc, Việt Nam).",
+            "Nhận diện nguy cơ rò rỉ dữ liệu và đạo văn ngầm.",
+            "Kích hoạt cam kết từng nguyên tắc ở bảng bên dưới."
+          ],
+          legalNote:
+            "Minh bạch phạm vi dùng AI không làm giảm giá trị bài làm mà giúp bảo vệ người học trước rủi ro liêm chính.",
+          deliverable: "Tuyên bố minh bạch AI, bảng so sánh đối chiếu và danh sách cam kết 6/6.",
+          selfReview: "Lập luận chặt chẽ; cần cập nhật thêm dẫn chứng tranh chấp thực tiễn."
+        },
+        {
+          id: "bai-07",
+          code: "Bài 07",
+          title: "Thiết kế Infographic & truyền thông pháp luật",
+          kicker: "Bài thực hành 07",
+          sticker: "🐨 Gấu túi thiết kế",
+          badge: "Visual Law",
+          goal: "Chuyển hóa quy định/khái niệm thành sơ đồ trực quan dễ hiểu nhưng không làm sai lệch nội dung.",
+          tools: ["Canva", "Color System", "Typography"],
+          palette: ["#0284C7", "#E0F2FE", "#DB2777", "#0F2942"],
+          steps: [
+            "Chắt lọc ý chính, phân tầng tiêu đề và thứ tự đọc.",
+            "Áp dụng hệ màu tương phản cao, dễ đọc trên cả màn hình nhỏ.",
+            "Gắn biểu tượng và khung chú thích rõ ràng.",
+            "Rà soát lại điều kiện/ngoại lệ pháp lý trước khi xuất file."
+          ],
+          legalNote:
+            "Tối giản hình thức không được cắt bỏ điều kiện áp dụng, ngoại lệ hoặc phạm vi điều chỉnh của quy định.",
+          deliverable: "Bản Infographic xuất chuẩn, mã màu hệ thống và checklist kiểm duyệt.",
+          selfReview: "Bố cục thoáng; cần kiểm tra cỡ chữ chú thích chân trang."
+        },
+        {
+          id: "bai-08",
+          code: "Bài 08",
+          title: "Kịch bản & sản xuất video học thuật (5–7 phút)",
+          kicker: "Bài thực hành 08",
+          sticker: "🦊 Cáo dựng phim",
+          badge: "Video Essay",
+          goal: "Dựng video 5–7 phút có nhịp lập luận rõ, minh họa đồng bộ và nguồn trích dẫn đầy đủ.",
+          tools: ["Storyboard", "CapCut", "Voiceover"],
+          storyboard: [
+            { scene: "00:00–01:00", title: "Mở bài & đặt vấn đề", note: "Nêu câu hỏi trung tâm về quyền tác giả với sản phẩm AI." },
+            { scene: "01:00–03:30", title: "Khung pháp lý & so sánh", note: "Đối chiếu nguyên tắc sáng tạo của con người và các góc nhìn quốc tế." },
+            { scene: "03:30–05:30", title: "Rủi ro & giải pháp", note: "Phân tích tranh chấp, minh bạch nguồn và cơ chế kiểm soát." },
+            { scene: "05:30–06:30", title: "Kết luận & nguồn trích", note: "Chốt thông điệp và hiển thị danh mục tài liệu tham khảo." }
+          ],
+          steps: [
+            "Viết kịch bản chia mốc thời gian và thông điệp chính.",
+            "Dựng storyboard gắn tư liệu minh họa cho từng phân cảnh.",
+            "Thu âm rõ nhịp, cân bằng âm lượng nhạc nền và chèn phụ đề.",
+            "Kiểm tra giấy phép nhạc nền/hình ảnh trước khi đăng."
+          ],
+          legalNote:
+            "Chú ý giấy phép sử dụng âm thanh, footage và trích dẫn nguồn khi xuất bản công khai.",
+          deliverable: "Storyboard 4 cảnh, bản xuất video và checklist bản quyền.",
+          selfReview: "Nhịp chuyển cảnh ổn; cần rút gọn phần mở đầu để giữ trọng tâm."
+        },
+        {
+          id: "bai-09",
+          code: "Bài 09",
+          title: "Xử lý dữ liệu, bảng tính & lập luận định lượng",
+          kicker: "Bài thực hành 09",
+          sticker: "🐢 Rùa số liệu",
+          badge: "Data Literacy",
+          goal: "Tổng hợp số liệu sạch, tính chỉ số cơ bản và diễn giải đúng giới hạn thống kê.",
+          tools: ["Sheets / Excel", "Calculator", "Charting"],
+          metrics: [
+            { label: "Mẫu khảo sát A", value: 84 },
+            { label: "Mẫu khảo sát B", value: 92 },
+            { label: "Mẫu khảo sát C", value: 76 }
+          ],
+          steps: [
+            "Chuẩn hóa đơn vị, loại bỏ bản ghi trùng hoặc thiếu dữ liệu.",
+            "Tính trung bình, chênh lệch và tỷ lệ phần trăm.",
+            "Trình bày biểu đồ đúng bản chất biến số.",
+            "Nêu rõ cỡ mẫu và giới hạn khi bình luận chính sách."
+          ],
+          legalNote:
+            "Trong lập luận pháp lý – chính sách, số liệu thiếu bối cảnh dễ dẫn đến kết luận thiên lệch.",
+          deliverable: "Bảng tính đã làm sạch, chỉ số tự tính và nhận định định lượng.",
+          selfReview: "Công thức chính xác; cần bổ sung nguồn gốc từng cột số liệu."
+        },
+        {
+          id: "bai-10",
+          code: "Bài 10",
+          title: "Tổng hợp Portfolio & tự đánh giá năng lực số",
+          kicker: "Bài thực hành 10",
+          sticker: "🌈 Cầu vồng tổng kết",
+          badge: "Capstone",
+          goal: "Hệ thống hóa toàn bộ 9 bài, chỉ ra điểm mạnh/điểm nghẽn và lộ trình nâng cấp sau môn học.",
+          tools: ["Digital Portfolio", "Rubric Self-Check", "Evidence Links"],
+          rubric: [
+            { name: "Quản lý hồ sơ & chứng cứ số", score: 88 },
+            { name: "Tra cứu & thẩm định nguồn (CRAAP)", score: 90 },
+            { name: "Prompting & kiểm soát AI", score: 86 },
+            { name: "Liêm chính học thuật & pháp lý", score: 94 },
+            { name: "Trình bày trực quan & đa phương tiện", score: 85 }
+          ],
+          steps: [
+            "Rà soát tính nhất quán từ Lời mở đầu đến Bài 10.",
+            "Gắn đủ liên kết minh chứng cho từng bài thực hành.",
+            "Kéo thanh tự đánh giá theo 5 tiêu chí năng lực số.",
+            "Lập kế hoạch bổ sung minh chứng thực tế sau học phần."
+          ],
+          legalNote:
+            "Hồ sơ năng lực đáng tin cậy phản ánh trung thực cả điểm mạnh lẫn phần đang hoàn thiện.",
+          deliverable: "Bản Portfolio hoàn chỉnh, thang tự đánh giá 5 tiêu chí và kế hoạch tiếp theo.",
+          selfReview: "Cấu trúc rõ ràng; tiếp tục cập nhật liên kết sản phẩm hoàn thiện cuối kỳ."
+        }
+      ]
+    };
 
-                <div class="aspect-[16/9] w-full overflow-hidden bg-[#E0F2FE] -mt-12 relative">
-                    <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
-                    <span id="modal-sticker" class="absolute bottom-3 right-4 text-4xl drop-shadow"></span>
-                </div>
+    // =========================================================================
+    // LOGIC ĐIỀU HƯỚNG & TƯƠNG TÁC MƯỢT (GPU + rAF)
+    // =========================================================================
+    const state = {
+      activeIndex: 0,
+      isTransitioning: false,
+      pledged: new Set(),
+      aiShare: 34
+    };
 
-                <div class="p-6 sm:p-8 space-y-5">
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2 mb-2.5">
-                            <span id="modal-category" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#E0F2FE] dark:bg-[#0F172A] text-[#0284C7] dark:text-[#7DD3FC]"></span>
-                            <span id="modal-status" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-[#FEF3C7] text-[#B45309] border border-dashed border-[#F59E0B]"></span>
-                        </div>
-                        <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold"></h3>
-                    </div>
+    const $ = (id) => document.getElementById(id);
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-[#F0F9FF] dark:bg-[#0F172A] border-2 border-dashed border-[#BAE6FD] dark:border-[#334155] text-sm">
-                        <div>
-                            <p class="text-[#1E3A8A]/65 dark:text-[#BAE6FD]/65 text-xs font-bold uppercase">Vai trò / Loại bài</p>
-                            <p id="modal-role" class="font-bold mt-0.5"></p>
-                        </div>
-                        <div>
-                            <p class="text-[#1E3A8A]/65 dark:text-[#BAE6FD]/65 text-xs font-bold uppercase">Thời gian</p>
-                            <p id="modal-time" class="font-bold mt-0.5"></p>
-                        </div>
-                    </div>
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
+    }
 
-                    <div class="space-y-3 text-sm sm:text-base leading-relaxed text-[#1E3A8A]/90 dark:text-[#BAE6FD]">
-                        <p id="modal-description"></p>
-                        <div class="p-4 rounded-2xl bg-[#E0F2FE]/70 dark:bg-[#0F172A]/70 border-2 border-dashed border-[#7DD3FC]">
-                            <strong class="font-display text-[#0284C7] dark:text-[#7DD3FC]">✨ Sản phẩm / Minh chứng:</strong>
-                            <span id="modal-result" class="ml-1"></span>
-                        </div>
-                    </div>
+    function renderSidebar() {
+      $("studentAvatar").src = PORTFOLIO_DATA.student.avatar;
+      $("studentName").textContent = PORTFOLIO_DATA.student.name;
+      $("studentMeta").textContent = `${PORTFOLIO_DATA.student.cohort} · ${PORTFOLIO_DATA.student.school}`;
+      $("courseLabel").textContent = PORTFOLIO_DATA.student.course;
 
-                    <div id="modal-tags" class="flex flex-wrap gap-2 pt-2"></div>
-                </div>
-            </div>
-        </div>
-    </div>
+      const nav = $("navList");
+      nav.innerHTML = PORTFOLIO_DATA.sections
+        .map(
+          (sec, idx) => `
+          <button class="nav-btn ${idx === state.activeIndex ? "active" : ""}" data-idx="${idx}">
+            <span class="nav-code">${sec.code}</span>
+            <span>${sec.title}</span>
+          </button>`
+        )
+        .join("");
 
-    <!-- ================= TOAST NOTIFICATION ================= -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#1E3A8A] dark:bg-[#E0F2FE] text-white dark:text-[#1E3A8A] font-display font-bold text-sm shadow-xl border-2 border-[#7DD3FC] opacity-0 translate-y-8 pointer-events-none">
-        <span>🐾</span>
-        <span>Đã sao chép email rồi nè!</span>
-    </div>
-
-    <!-- ================= DỮ LIỆU & SCRIPT ================= -->
-    <script>
-        // ============================================================
-        // SỬA NỘI DUNG Ở ĐÂY (Toàn bộ text, ảnh, 10 bài dự án, liên hệ)
-        // ============================================================
-        const PORTFOLIO_DATA = {
-            profile: {
-                logo: "Ngọc Mai",
-                badge: "Chào bạn, mình là Ngọc Mai!",
-                name: "Phùng Thị Ngọc Mai",
-                role: "Sinh viên Luật K70A4 • ĐHQGHN",
-                heroDescription: "Một cô nàng yêu màu xanh dương nhạt và những bé thú bông dễ thương. Đam mê nghiên cứu pháp lý, sáng tạo nội dung và ứng dụng công nghệ số vào học tập!",
-                avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=85",
-                aboutSummary: "Xin chào! Mình hiện là sinh viên Luật K70A4 tại Trường Đại học Luật – Đại học Quốc gia Hà Nội (VNU University of Law).\n\nBên cạnh việc học Luật, mình là thành viên tích cực tại CLB Diễn án (DAC) và CLB Truyền thông CCFD Gen 12. Trang web nhỏ này là nơi mình lưu giữ hành trình học tập, đặc biệt là bộ sưu tập 10 bài dự án thật chỉn chu!",
-                stats: [
-                    { emoji: "📁", number: "10", label: "Bài Dự Án (Khung sẵn)" },
-                    { emoji: "🎯", number: "3.2+", label: "GPA mục tiêu toàn khóa" },
-                    { emoji: "🏠", number: "2 CLB", label: "Thành viên DAC & CCFD" }
-                ]
-            },
-
-            skills: [
-                {
-                    title: "Công cụ số & AI",
-                    emoji: "🤖",
-                    items: ["Viết Prompt hiệu quả", "AI tạo sinh", "Notion", "Zapier", "Google Drive", "Google Workspace"]
-                },
-                {
-                    title: "Thiết kế & Sáng tạo",
-                    emoji: "🎨",
-                    items: ["Canva", "CapCut", "Sáng tạo nội dung", "Viết bài truyền thông", "Hỗ trợ tổ chức sự kiện"]
-                },
-                {
-                    title: "Học thuật & Pháp lý",
-                    emoji: "⚖️",
-                    items: ["Tìm kiếm học thuật", "Đánh giá nguồn tin", "Nghiên cứu pháp lý", "AI có trách nhiệm", "Tư duy phản biện"]
-                }
-            ],
-
-            categories: ["Tất cả", "Công nghệ số & AI", "Pháp lý", "Thiết kế & Sự kiện"],
-
-            // ===== MẢNG 10 BÀI DỰ ÁN (Sửa trực tiếp nội dung từng bài tại đây) =====
-            projects: [
-                {
-                    id: 1,
-                    sticker: "🐻",
-                    title: "Bài 1: Quản lý tệp tin và thư mục",
-                    category: "Công nghệ số & AI",
-                    isPlaceholder: false,
-                    shortDesc: "Tổ chức cây thư mục học tập khoa học, đặt tên tệp chuẩn hóa và đồng bộ đám mây.",
-                    fullDesc: "Thực hành xây dựng hệ thống quản lý tệp tin và thư mục gọn gàng cho sinh viên Luật trên máy tính và Google Drive. Áp dụng quy tắc đặt tên tệp nhất quán (ngày tháng, môn học, phiên bản) giúp tìm kiếm nhanh chóng.",
-                    role: "Nhập môn Công nghệ số & Ứng dụng AI",
-                    time: "2025",
-                    result: "Cây thư mục mẫu rõ ràng, không còn thất lạc tài liệu hay bài tập nhóm.",
-                    tags: ["Quản lý tệp", "Google Drive", "Tổ chức số"],
-                    image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                    id: 2,
-                    sticker: "🐰",
-                    title: "Bài 2: Tìm kiếm và đánh giá thông tin học thuật",
-                    category: "Pháp lý",
-                    isPlaceholder: false,
-                    shortDesc: "Áp dụng toán tử tìm kiếm nâng cao và tiêu chí kiểm chứng độ tin cậy của nguồn học thuật.",
-                    fullDesc: "Tìm kiếm tài liệu pháp lý và học thuật từ các nguồn uy tín như Google Scholar, cơ sở dữ liệu văn bản pháp luật. Đánh giá thông tin dựa trên tính cập nhật, tác giả, cơ quan xuất bản và bằng chứng dẫn chiếu.",
-                    role: "Nhập môn Công nghệ số & Ứng dụng AI",
-                    time: "2025",
-                    result: "Bảng tổng hợp nguồn tài liệu học thuật đáng tin cậy kèm đánh giá chi tiết.",
-                    tags: ["Google Scholar", "Đánh giá nguồn", "Học thuật"],
-                    image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                    id: 3,
-                    sticker: "🐱",
-                    title: "Bài 3: Viết prompt hiệu quả cho các tác vụ học tập",
-                    category: "Công nghệ số & AI",
-                    isPlaceholder: false,
-                    shortDesc: "Xây dựng câu lệnh rõ ràng (vai trò, bối cảnh, định dạng) để AI hỗ trợ ôn tập và tóm tắt.",
-                    fullDesc: "Nghiên cứu và thử nghiệm các kỹ thuật viết prompt (Prompt Engineering cơ bản) cho các tác vụ sinh viên như: tóm tắt văn bản dài, giải thích khái niệm pháp lý khó, lên dàn ý bài thuyết trình và tự kiểm tra kiến thức.",
-                    role: "Nhập môn Công nghệ số & Ứng dụng AI",
-                    time: "2025",
-                    result: "Bộ sưu tập các mẫu prompt học tập hiệu quả, dễ tái sử dụng.",
-                    tags: ["Prompt Engineering", "AI", "Tự học"],
-                    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                    id: 4,
-                    sticker: "🐥",
-                    title: "Bài 4: Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
-                    category: "Thiết kế & Sự kiện",
-                    isPlaceholder: false,
-                    shortDesc: "Phối hợp làm việc nhóm hiệu quả bằng Google Docs, Notion và phân công tiến độ minh bạch.",
-                    fullDesc: "Ứng dụng các nền tảng cộng tác trực tuyến để cùng chỉnh sửa tài liệu theo thời gian thực, để lại nhận xét (comment), phân chia công việc và theo dõi deadline cho dự án học tập cũng như hoạt động CLB.",
-                    role: "Nhập môn Công nghệ số & Ứng dụng AI",
-                    time: "2025",
-                    result: "Không gian làm việc nhóm gọn gàng, mọi thành viên đều nắm rõ tiến độ.",
-                    tags: ["Notion", "Google Docs", "Teamwork"],
-                    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                    id: 5,
-                    sticker: "🐧",
-                    title: "Bài 5: Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung",
-                    category: "Thiết kế & Sự kiện",
-                    isPlaceholder: false,
-                    shortDesc: "Kết hợp AI tạo sinh với Canva/CapCut để lên ý tưởng, viết nháp và thiết kế sản phẩm trực quan.",
-                    fullDesc: "Sử dụng AI tạo sinh làm trợ lý ý tưởng cho bài viết truyền thông, kịch bản video ngắn và slide thuyết trình, sau đó biên tập lại bằng giọng văn cá nhân và thiết kế hoàn thiện trên Canva.",
-                    role: "Nhập môn Công nghệ số & Ứng dụng AI",
-                    time: "2025",
-                    result: "Sản phẩm nội dung sáng tạo, đúng thông điệp và tiết kiệm thời gian.",
-                    tags: ["AI tạo sinh", "Canva", "Content"],
-                    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                    id: 6,
-                    sticker: "🐻‍❄️",
-                    title: "Bài 6: Sử dụng AI có trách nhiệm trong học tập và nghiên cứu",
-                    category: "Pháp lý",
-                    isPlaceholder: false,
-                    shortDesc: "Tìm hiểu liêm chính học thuật, trích dẫn khi dùng AI, bảo mật dữ liệu và bản quyền tác phẩm.",
-                    fullDesc: "Phân tích các nguyên tắc sử dụng AI có đạo đức và trách nhiệm: không đạo văn, luôn kiểm chứng thông tin AI cung cấp, bảo vệ dữ liệu cá nhân và minh bạch về việc có sử dụng công cụ hỗ trợ.",
-                    role: "Nhập môn Công nghệ số & Ứng dụng AI",
-                    time: "2025",
-                    result: "Bản cam kết & cẩm nang nhỏ về sử dụng AI văn minh, đúng quy định.",
-                    tags: ["Đạo đức AI", "Bản quyền", "Liêm chính"],
-                    image: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                    id: 7,
-                    sticker: "🦊",
-                    title: "Bài 7: [Tên bài dự án - Sửa trong PORTFOLIO_DATA]",
-                    category: "Công nghệ số & AI",
-                    isPlaceholder: true,
-                    shortDesc: "Khung sẵn cho Bài 7 — bạn chỉ cần vào PORTFOLIO_DATA để điền tên bài, mô tả và dán link/ảnh.",
-                    fullDesc: "Đây là khung mẫu sẵn cho Bài 7. Khi hoàn thành bài tập mới, bạn hãy mở file index.html, tìm đến id: 7 trong mảng projects của PORTFOLIO_DATA và thay thế nội dung, đổi isPlaceholder: false nhé!",
-                    role: "Đang cập nhật",
-                    time: "Sắp hoàn thành",
-                    result: "[Dán link sản phẩm hoặc tóm tắt kết quả Bài 7 tại đây]",
-                    tags: ["Khung sẵn", "Bài 7"],
-                    image: "https://placehold.co/800x500/E0F2FE/1E3A8A?text=Bai+7+-+Khung+San"
-                },
-                {
-                    id: 8,
-                    sticker: "🐼",
-                    title: "Bài 8: [Tên bài dự án - Sửa trong PORTFOLIO_DATA]",
-                    category: "Pháp lý",
-                    isPlaceholder: true,
-                    shortDesc: "Khung sẵn cho Bài 8 — bạn chỉ cần vào PORTFOLIO_DATA để điền tên bài, mô tả và dán link/ảnh.",
-                    fullDesc: "Đây là khung mẫu sẵn cho Bài 8. Khi hoàn thành bài tập mới, bạn hãy mở file index.html, tìm đến id: 8 trong mảng projects của PORTFOLIO_DATA và thay thế nội dung, đổi isPlaceholder: false nhé!",
-                    role: "Đang cập nhật",
-                    time: "Sắp hoàn thành",
-                    result: "[Dán link sản phẩm hoặc tóm tắt kết quả Bài 8 tại đây]",
-                    tags: ["Khung sẵn", "Bài 8"],
-                    image: "https://placehold.co/800x500/E0F2FE/1E3A8A?text=Bai+8+-+Khung+San"
-                },
-                {
-                    id: 9,
-                    sticker: "🐸",
-                    title: "Bài 9: [Tên bài dự án - Sửa trong PORTFOLIO_DATA]",
-                    category: "Thiết kế & Sự kiện",
-                    isPlaceholder: true,
-                    shortDesc: "Khung sẵn cho Bài 9 — bạn chỉ cần vào PORTFOLIO_DATA để điền tên bài, mô tả và dán link/ảnh.",
-                    fullDesc: "Đây là khung mẫu sẵn cho Bài 9. Khi hoàn thành bài tập mới, bạn hãy mở file index.html, tìm đến id: 9 trong mảng projects của PORTFOLIO_DATA và thay thế nội dung, đổi isPlaceholder: false nhé!",
-                    role: "Đang cập nhật",
-                    time: "Sắp hoàn thành",
-                    result: "[Dán link sản phẩm hoặc tóm tắt kết quả Bài 9 tại đây]",
-                    tags: ["Khung sẵn", "Bài 9"],
-                    image: "https://placehold.co/800x500/E0F2FE/1E3A8A?text=Bai+9+-+Khung+San"
-                },
-                {
-                    id: 10,
-                    sticker: "🐹",
-                    title: "Bài 10: [Tên bài dự án - Sửa trong PORTFOLIO_DATA]",
-                    category: "Công nghệ số & AI",
-                    isPlaceholder: true,
-                    shortDesc: "Khung sẵn cho Bài 10 — bạn chỉ cần vào PORTFOLIO_DATA để điền tên bài, mô tả và dán link/ảnh.",
-                    fullDesc: "Đây là khung mẫu sẵn cho Bài 10. Khi hoàn thành bài tập mới, bạn hãy mở file index.html, tìm đến id: 10 trong mảng projects của PORTFOLIO_DATA và thay thế nội dung, đổi isPlaceholder: false nhé!",
-                    role: "Đang cập nhật",
-                    time: "Sắp hoàn thành",
-                    result: "[Dán link sản phẩm hoặc tóm tắt kết quả Bài 10 tại đây]",
-                    tags: ["Khung sẵn", "Bài 10"],
-                    image: "https://placehold.co/800x500/E0F2FE/1E3A8A?text=Bai+10+-+Khung+San"
-                }
-            ],
-
-            timeline: [
-                {
-                    time: "Hiện tại",
-                    title: "Trường Đại học Luật – ĐHQGHN (VNU)",
-                    subtitle: "Sinh viên Luật K70A4",
-                    desc: "Theo đuổi chương trình cử nhân Luật học, tích cực rèn luyện kỹ năng nghiên cứu và ứng dụng công nghệ số vào học tập."
-                },
-                {
-                    time: "Hoạt động ngoại khóa",
-                    title: "CLB Diễn án (DAC)",
-                    subtitle: "Thành viên tích cực",
-                    desc: "Tham gia các hoạt động học thuật, hỗ trợ cuộc thi AI STORY và tự động hóa quy trình bằng Zapier."
-                },
-                {
-                    time: "Hoạt động ngoại khóa",
-                    title: "CLB Truyền thông CCFD Gen 12",
-                    subtitle: "Thành viên Gen 12",
-                    desc: "Phát triển kỹ năng viết lách, thiết kế Canva, dựng video CapCut và phối hợp tổ chức truyền thông sinh viên."
-                }
-            ],
-
-            contact: {
-                email: "ngocmai.k70a4@example.com",
-                socials: [
-                    { name: "Facebook", icon: "facebook", url: "https://facebook.com" },
-                    { name: "Instagram", icon: "instagram", url: "https://instagram.com" },
-                    { name: "TikTok", icon: "music-2", url: "https://tiktok.com" },
-                    { name: "Email", icon: "mail", url: "mailto:ngocmai.k70a4@example.com" }
-                ]
-            }
-        };
-        // ============================================================
-        // HẾT PHẦN SỬA NỘI DUNG
-        // ============================================================
-
-        document.addEventListener("DOMContentLoaded", () => {
-            initTheme();
-            renderContent();
-            initScrollReveal();
-            initMobileMenu();
-            initSpotlight();
-            initModal();
-            initCopyEmail();
-            lucide.createIcons();
+      nav.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          goTo(Number(btn.dataset.idx));
+          $("sidebar").classList.remove("open");
         });
+      });
+    }
 
-        /* 1. LIGHT / DARK MODE */
-        function initTheme() {
-            const html = document.documentElement;
-            const btn = document.getElementById("theme-toggle");
-            if (localStorage.getItem("mai-cute-theme") === "dark") html.classList.add("dark");
+    function buildDonutSvg(aiShare) {
+      const human = Math.max(0, Math.min(100, 100 - aiShare));
+      const r = 42;
+      const c = 2 * Math.PI * r;
+      const humanLen = (human / 100) * c;
+      return `
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+          <svg width="118" height="118" viewBox="0 0 118 118">
+            <circle cx="59" cy="59" r="${r}" fill="none" stroke="var(--accent-soft)" stroke-width="14"/>
+            <circle cx="59" cy="59" r="${r}" fill="none" stroke="var(--accent)" stroke-width="14"
+              stroke-dasharray="${humanLen.toFixed(1)} ${c.toFixed(1)}"
+              transform="rotate(-90 59 59)" stroke-linecap="round"/>
+            <text x="59" y="56" text-anchor="middle" fill="var(--text)" font-size="16" font-weight="700">${human}%</text>
+            <text x="59" y="72" text-anchor="middle" fill="var(--muted)" font-size="10">Con người</text>
+          </svg>
+          <div style="font-size:13.5px;line-height:1.7;">
+            <div><strong>Con người (kiểm chứng & biên tập):</strong> ${human}%</div>
+            <div><strong>AI (gợi ý & hỗ trợ nháp):</strong> ${aiShare}%</div>
+          </div>
+        </div>`;
+    }
 
-            btn.addEventListener("click", () => {
-                html.classList.toggle("dark");
-                localStorage.setItem("mai-cute-theme", html.classList.contains("dark") ? "dark" : "light");
-            });
-        }
+    function renderSectionHtml(sec) {
+      if (sec.type === "intro") {
+        const d = PORTFOLIO_DATA.student;
+        return `
+          <div class="hero-head">
+            <div>
+              <div class="kicker">${sec.kicker}</div>
+              <h1 class="font-display lesson-title">${sec.title}</h1>
+            </div>
+            <div class="sticker-badge">${sec.sticker}</div>
+          </div>
+          <div class="grid-4" style="margin-bottom:16px;">
+            ${d.stats
+              .map(
+                (s) => `
+              <div class="box" style="margin:0;text-align:center;">
+                <div class="font-cute" style="font-size:24px;font-weight:700;color:var(--accent);">${s.value}${s.suffix}</div>
+                <div style="font-size:12px;color:var(--muted);">${s.label}</div>
+              </div>`
+              )
+              .join("")}
+          </div>
+          <div class="box">
+            <h3>Giới thiệu</h3>
+            <p>${d.intro}</p>
+          </div>
+          <div class="box">
+            <h3>Mục tiêu hồ sơ</h3>
+            <ul class="step-list">
+              ${d.goals.map((g, i) => `<li><span class="step-num">${i + 1}</span><span>${g}</span></li>`).join("")}
+            </ul>
+          </div>`;
+      }
 
-        /* 2. RENDER NỘI DUNG */
-        function renderContent() {
-            const { profile, skills, categories, projects, timeline, contact } = PORTFOLIO_DATA;
+      let extraHtml = "";
 
-            document.getElementById("nav-logo").textContent = profile.logo;
-            document.getElementById("hero-badge").textContent = profile.badge;
-            document.getElementById("hero-name").textContent = profile.name;
-            document.getElementById("hero-role").textContent = profile.role;
-            document.getElementById("hero-description").textContent = profile.heroDescription;
-            document.getElementById("hero-avatar").src = profile.avatar;
+      if (sec.queries) {
+        extraHtml += `
+          <div class="box">
+            <h3>Mẫu truy vấn (bấm để sao chép)</h3>
+            <div class="chip-row">
+              ${sec.queries.map((q) => `<button class="chip copy-chip" data-copy="${q.replace(/"/g, "&quot;")}">${q}</button>`).join("")}
+            </div>
+          </div>`;
+      }
 
-            // About
-            document.getElementById("about-summary").textContent = profile.aboutSummary;
-            document.getElementById("about-stats").innerHTML = profile.stats.map(s => `
-                <div class="p-5 rounded-3xl bg-[#F0F9FF] dark:bg-[#0F172A] border-2 border-dashed border-[#7DD3FC] dark:border-[#38BDF8]/50 text-center hover:-translate-y-1 transition-transform">
-                    <div class="text-2xl mb-1">${s.emoji}</div>
-                    <div class="font-display text-3xl font-bold text-[#0284C7] dark:text-[#7DD3FC]">${s.number}</div>
-                    <div class="text-xs sm:text-sm font-bold text-[#1E3A8A]/80 dark:text-[#BAE6FD] mt-1">${s.label}</div>
+      if (sec.promptWeak && sec.promptStrong) {
+        extraHtml += `
+          <div class="grid-2">
+            <div class="box">
+              <h3>Prompt sơ sài</h3>
+              <p>${sec.promptWeak}</p>
+            </div>
+            <div class="box">
+              <h3>Prompt có giới hạn pháp lý</h3>
+              <p id="strongPromptText">${sec.promptStrong}</p>
+              <button class="btn copy-chip" style="margin-top:10px;" data-copy="${sec.promptStrong.replace(/"/g, "&quot;")}">Copy prompt chuẩn</button>
+            </div>
+          </div>`;
+      }
+
+      if (sec.tasks) {
+        const order = ["todo", "doing", "done"];
+        const label = { todo: "Chưa bắt đầu", doing: "Đang làm", done: "Hoàn thành" };
+        extraHtml += `
+          <div class="box">
+            <h3>Bảng phân công (bấm nhãn để đổi trạng thái)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Đầu việc</th><th>Phụ trách</th><th>Hạn</th><th>Trạng thái</th></tr></thead>
+                <tbody>
+                  ${sec.tasks
+                    .map((t, i) => {
+                      const st = t.status;
+                      const cls = st === "done" ? "status-done" : st === "doing" ? "status-doing" : "status-todo";
+                      return `<tr>
+                        <td>${t.task}</td><td>${t.owner}</td><td>${t.due}</td>
+                        <td><button class="status-pill ${cls} task-toggle" data-tidx="${i}" data-next="${order[(order.indexOf(st) + 1) % 3]}">${label[st]}</button></td>
+                      </tr>`;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      if (typeof sec.aiShareDefault === "number") {
+        extraHtml += `
+          <div class="box">
+            <h3>Mô phỏng tỷ lệ đóng góp Con người – AI</h3>
+            <input type="range" id="aiRange" min="0" max="80" value="${state.aiShare}" style="width:100%;margin-bottom:12px;" />
+            <div id="donutBox">${buildDonutSvg(state.aiShare)}</div>
+          </div>`;
+      }
+
+      if (sec.pledges) {
+        extraHtml += `
+          <div class="box">
+            <h3>Cam kết sử dụng AI có trách nhiệm (${state.pledged.size}/${sec.pledges.length})</h3>
+            <div style="display:grid;gap:8px;">
+              ${sec.pledges
+                .map((p, i) => {
+                  const ok = state.pledged.has(i);
+                  return `<button class="btn pledge-btn ${ok ? "primary" : ""}" style="text-align:left;border-radius:14px;" data-pidx="${i}">
+                    ${ok ? "✓ " : "○ "}${p}
+                  </button>`;
+                })
+                .join("")}
+            </div>
+          </div>`;
+      }
+
+      if (sec.palette) {
+        extraHtml += `
+          <div class="box">
+            <h3>Bảng màu gợi ý (bấm để copy mã HEX)</h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              ${sec.palette
+                .map(
+                  (hex) => `<button class="btn copy-chip" data-copy="${hex}" style="display:inline-flex;align-items:center;gap:8px;">
+                    <span style="width:14px;height:14px;border-radius:50%;background:${hex};display:inline-block;"></span>${hex}
+                  </button>`
+                )
+                .join("")}
+            </div>
+          </div>`;
+      }
+
+      if (sec.storyboard) {
+        extraHtml += `
+          <div class="box">
+            <h3>Storyboard video 5–7 phút</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Mốc thời gian</th><th>Phân cảnh</th><th>Nội dung chính</th></tr></thead>
+                <tbody>
+                  ${sec.storyboard.map((s) => `<tr><td><strong>${s.scene}</strong></td><td>${s.title}</td><td>${s.note}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      if (sec.metrics) {
+        const avg = (sec.metrics.reduce((a, b) => a + b.value, 0) / sec.metrics.length).toFixed(1);
+        extraHtml += `
+          <div class="box">
+            <h3>Số liệu mẫu (Trung bình: ${avg})</h3>
+            <div class="grid-4">
+              ${sec.metrics
+                .map((m) => `<div class="box" style="margin:0;text-align:center;"><strong>${m.value}</strong><div style="font-size:12px;color:var(--muted);">${m.label}</div></div>`)
+                .join("")}
+            </div>
+          </div>`;
+      }
+
+      if (sec.rubric) {
+        extraHtml += `
+          <div class="box">
+            <h3>Tự đánh giá 5 tiêu chí năng lực số</h3>
+            ${sec.rubric
+              .map(
+                (r) => `
+              <div style="margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;font-size:13px;"><span>${r.name}</span><strong>${r.score}%</strong></div>
+                <div style="height:8px;border-radius:999px;background:var(--accent-soft);overflow:hidden;margin-top:4px;">
+                  <div style="height:100%;width:${r.score}%;background:var(--accent);"></div>
                 </div>
-            `).join("");
+              </div>`
+              )
+              .join("")}
+          </div>`;
+      }
 
-            // Skills
-            document.getElementById("skills-container").innerHTML = skills.map((group, idx) => `
-                <div class="reveal p-7 rounded-3xl bg-white dark:bg-[#1E293B] border-2 border-[#BAE6FD] dark:border-[#334155] shadow-sticker dark:shadow-sticker-dark hover:-translate-y-1.5 transition-all" style="transition-delay: ${idx * 100}ms;">
-                    <div class="w-12 h-12 rounded-2xl bg-[#E0F2FE] dark:bg-[#0F172A] flex items-center justify-center text-2xl mb-4 border-2 border-[#7DD3FC]/60">
-                        ${group.emoji}
-                    </div>
-                    <h3 class="font-display text-xl font-bold mb-4">${group.title}</h3>
-                    <div class="flex flex-wrap gap-2">
-                        ${group.items.map(item => `
-                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F0F9FF] dark:bg-[#0F172A] border border-[#BAE6FD] dark:border-[#38BDF8]/40 text-[#1E3A8A] dark:text-[#E0F2FE]">
-                                ${item}
-                            </span>
-                        `).join("")}
-                    </div>
-                </div>
-            `).join("");
+      if (sec.tableRows) {
+        extraHtml += `
+          <div class="box">
+            <h3>Bảng quy chiếu</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>${sec.tableHeaders.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+                <tbody>
+                  ${sec.tableRows.map((row) => `<tr>${row.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      }
 
-            // Project Filters
-            const filtersEl = document.getElementById("project-filters");
-            filtersEl.innerHTML = categories.map((cat, idx) => `
-                <button data-category="${cat}" class="filter-btn px-4 py-2 rounded-full text-sm font-display font-bold border-2 transition-all ${idx === 0 ? 'bg-[#38BDF8] text-white border-[#0284C7] shadow-sticker-sm' : 'bg-white dark:bg-[#1E293B] text-[#1E3A8A] dark:text-[#BAE6FD] border-[#BAE6FD] dark:border-[#334155] hover:bg-[#E0F2FE] dark:hover:bg-[#334155]'}">
-                    ${cat}
-                </button>
-            `).join("");
+      return `
+        <div class="hero-head">
+          <div>
+            <div class="kicker">${sec.kicker} · ${sec.badge || ""}</div>
+            <h1 class="font-display lesson-title">${sec.title}</h1>
+          </div>
+          <div class="sticker-badge">${sec.sticker}</div>
+        </div>
 
-            renderProjects("Tất cả");
+        <div class="grid-2">
+          <div class="box">
+            <h3>Mục tiêu</h3>
+            <p>${sec.goal}</p>
+          </div>
+          <div class="box">
+            <h3>Công cụ & phương tiện</h3>
+            <div class="chip-row">
+              ${(sec.tools || []).map((t) => `<span class="chip">${t}</span>`).join("")}
+            </div>
+          </div>
+        </div>
 
-            filtersEl.querySelectorAll(".filter-btn").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    filtersEl.querySelectorAll(".filter-btn").forEach(b => {
-                        b.className = "filter-btn px-4 py-2 rounded-full text-sm font-display font-bold border-2 transition-all bg-white dark:bg-[#1E293B] text-[#1E3A8A] dark:text-[#BAE6FD] border-[#BAE6FD] dark:border-[#334155] hover:bg-[#E0F2FE] dark:hover:bg-[#334155]";
-                    });
-                    btn.className = "filter-btn px-4 py-2 rounded-full text-sm font-display font-bold border-2 transition-all bg-[#38BDF8] text-white border-[#0284C7] shadow-sticker-sm";
-                    renderProjects(btn.dataset.category);
-                });
-            });
+        <div class="box">
+          <h3>Quy trình thực hiện</h3>
+          <ul class="step-list">
+            ${(sec.steps || []).map((st, i) => `<li><span class="step-num">${i + 1}</span><span>${st}</span></li>`).join("")}
+          </ul>
+        </div>
 
-            // Timeline
-            document.getElementById("timeline-container").innerHTML = timeline.map(item => `
-                <div class="relative p-6 rounded-3xl bg-white dark:bg-[#1E293B] border-2 border-[#BAE6FD] dark:border-[#334155] shadow-sticker-sm dark:shadow-sticker-dark-sm hover:-translate-y-1 transition-all">
-                    <span class="absolute -left-[46px] sm:-left-[54px] top-6 w-6 h-6 rounded-full bg-[#38BDF8] border-4 border-white dark:border-[#0F172A] shadow-sm"></span>
-                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#E0F2FE] dark:bg-[#0F172A] text-[#0284C7] dark:text-[#7DD3FC] mb-2">${item.time}</span>
-                    <h3 class="font-display text-xl font-bold">${item.title}</h3>
-                    <p class="text-sm font-bold text-[#0284C7] dark:text-[#7DD3FC] mt-0.5">${item.subtitle}</p>
-                    <p class="text-sm sm:text-base text-[#1E3A8A]/85 dark:text-[#BAE6FD] mt-2 leading-relaxed">${item.desc}</p>
-                </div>
-            `).join("");
+        ${extraHtml}
 
-            // Contact & Footer
-            document.getElementById("contact-email").textContent = contact.email;
-            document.getElementById("footer-name").textContent = profile.name;
-            document.getElementById("current-year").textContent = new Date().getFullYear();
+        <div class="legal-note">
+          <strong>Góc nhìn Luật & kiểm chứng:</strong> ${sec.legalNote}
+        </div>
 
-            document.getElementById("social-links").innerHTML = contact.socials.map(soc => `
-                <a href="${soc.url}" target="${soc.url.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-[#0F172A] border-2 border-[#BAE6FD] dark:border-[#334155] text-sm font-display font-bold text-[#1E3A8A] dark:text-[#E0F2FE] shadow-sticker-sm dark:shadow-sticker-dark-sm hover:-translate-y-1 active:translate-y-0 transition-all">
-                    <i data-lucide="${soc.icon}" class="w-4 h-4 text-[#0284C7] dark:text-[#7DD3FC]"></i>
-                    ${soc.name}
-                </a>
-            `).join("");
-        }
+        <div class="grid-2">
+          <div class="box">
+            <h3>Sản phẩm đầu ra</h3>
+            <p>${sec.deliverable}</p>
+          </div>
+          <div class="box">
+            <h3>Tự đánh giá</h3>
+            <p>${sec.selfReview}</p>
+          </div>
+        </div>`;
+    }
 
-        function renderProjects(category) {
-            const grid = document.getElementById("projects-grid");
-            const filtered = category === "Tất cả"
-                ? PORTFOLIO_DATA.projects
-                : PORTFOLIO_DATA.projects.filter(p => p.category === category);
+    function bindStageEvents() {
+      document.querySelectorAll(".copy-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard?.writeText(btn.dataset.copy || "");
+          showToast("Đã sao chép");
+        });
+      });
 
-            grid.innerHTML = filtered.map(project => `
-                <article onclick="openProjectModal(${project.id})" class="group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-[#1E293B] border-2 ${project.isPlaceholder ? 'border-dashed border-[#7DD3FC] dark:border-[#38BDF8]/60' : 'border-solid border-[#BAE6FD] dark:border-[#334155]'} shadow-sticker dark:shadow-sticker-dark hover:-translate-y-2 transition-all duration-300 flex flex-col relative">
-                    <div class="aspect-[16/10] overflow-hidden bg-[#E0F2FE] relative p-2.5 pb-0">
-                        <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover rounded-2xl transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/600x400/BAE6FD/1E3A8A?text=Bai+${project.id}'">
-                        
-                        <!-- Badge danh mục -->
-                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-display font-bold bg-white/95 dark:bg-[#0F172A]/95 text-[#0284C7] dark:text-[#7DD3FC] border border-[#BAE6FD]">
-                            ${project.category}
-                        </span>
+      document.querySelectorAll(".task-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sec = PORTFOLIO_DATA.sections[state.activeIndex];
+          const idx = Number(btn.dataset.tidx);
+          sec.tasks[idx].status = btn.dataset.next;
+          renderStageImmediate();
+        });
+      });
 
-                        <!-- Nhãn Khung sẵn cho Bài 7-10 -->
-                        ${project.isPlaceholder ? `
-                            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full text-[11px] font-display font-bold bg-[#FEF3C7] text-[#B45309] border border-[#F59E0B]">
-                                Khung sẵn
-                            </span>
-                        ` : ''}
+      const range = $("aiRange");
+      if (range) {
+        range.addEventListener("input", () => {
+          state.aiShare = Number(range.value);
+          $("donutBox").innerHTML = buildDonutSvg(state.aiShare);
+        });
+      }
 
-                        <!-- Sticker động vật dễ thương góc thẻ -->
-                        <span class="absolute bottom-2 right-4 text-3xl kawaii-sticker group-hover:animate-wiggle">
-                            ${project.sticker}
-                        </span>
-                    </div>
+      document.querySelectorAll(".pledge-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.pidx);
+          if (state.pledged.has(idx)) state.pledged.delete(idx);
+          else state.pledged.add(idx);
+          renderStageImmediate();
+        });
+      });
+    }
 
-                    <div class="p-5 flex-1 flex flex-col">
-                        <h3 class="font-display text-lg font-bold group-hover:text-[#0284C7] dark:group-hover:text-[#7DD3FC] transition-colors leading-snug">
-                            ${project.title}
-                        </h3>
-                        <p class="text-sm text-[#1E3A8A]/80 dark:text-[#BAE6FD] mt-2 leading-relaxed line-clamp-2 flex-1">
-                            ${project.shortDesc}
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mt-4 pt-3 border-t-2 border-dashed border-[#E0F2FE] dark:border-[#334155]">
-                            ${project.tags.map(tag => `
-                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${project.isPlaceholder ? 'bg-[#FEF3C7] text-[#B45309]' : 'bg-[#F0F9FF] dark:bg-[#0F172A] text-[#0284C7] dark:text-[#7DD3FC]'}">
-                                    ${tag}
-                                </span>
-                            `).join("")}
-                        </div>
-                    </div>
-                </article>
-            `).join("");
-        }
+    function renderStageImmediate() {
+      const sec = PORTFOLIO_DATA.sections[state.activeIndex];
+      $("stage").innerHTML = renderSectionHtml(sec);
+      bindStageEvents();
+      updateProgress();
+    }
 
-        /* 3. MODAL CHI TIẾT */
-        function initModal() {
-            const modal = document.getElementById("project-modal");
-            const backdrop = document.getElementById("modal-backdrop");
-            const closeBtn = document.getElementById("modal-close");
+    function goTo(idx) {
+      const total = PORTFOLIO_DATA.sections.length;
+      const next = Math.max(0, Math.min(total - 1, idx));
+      if (next === state.activeIndex || state.isTransitioning) return;
 
-            window.openProjectModal = (id) => {
-                const project = PORTFOLIO_DATA.projects.find(p => p.id === id);
-                if (!project) return;
+      state.isTransitioning = true;
+      const stage = $("stage");
+      stage.classList.add("is-leaving");
 
-                document.getElementById("modal-image").src = project.image;
-                document.getElementById("modal-sticker").textContent = project.sticker;
-                document.getElementById("modal-category").textContent = project.category;
-                document.getElementById("modal-title").textContent = project.title;
-                document.getElementById("modal-role").textContent = project.role;
-                document.getElementById("modal-time").textContent = project.time;
-                document.getElementById("modal-description").textContent = project.fullDesc;
-                document.getElementById("modal-result").textContent = project.result;
-                document.getElementById("modal-tags").innerHTML = project.tags.map(t => `
-                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#E0F2FE] dark:bg-[#0F172A] text-[#0284C7] dark:text-[#7DD3FC]">${t}</span>
-                `).join("");
+      setTimeout(() => {
+        state.activeIndex = next;
+        renderSidebar();
+        renderStageImmediate();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        requestAnimationFrame(() => {
+          stage.classList.remove("is-leaving");
+          state.isTransitioning = false;
+        });
+      }, 170);
+    }
 
-                const statusEl = document.getElementById("modal-status");
-                if (project.isPlaceholder) {
-                    statusEl.textContent = "Đang cập nhật • Khung sẵn";
-                    statusEl.classList.remove("hidden");
-                } else {
-                    statusEl.classList.add("hidden");
-                }
+    function updateProgress() {
+      const total = PORTFOLIO_DATA.sections.length - 1;
+      const ratio = total > 0 ? state.activeIndex / total : 0;
+      requestAnimationFrame(() => {
+        $("progressFill").style.transform = `scale3d(${ratio}, 1, 1)`;
+      });
+    }
 
-                modal.classList.remove("hidden");
-                document.body.style.overflow = "hidden";
-                requestAnimationFrame(() => {
-                    backdrop.classList.remove("opacity-0");
-                    modal.classList.remove("modal-closed");
-                    modal.classList.add("modal-open");
-                });
-            };
+    $("btnPrev").addEventListener("click", () => goTo(state.activeIndex - 1));
+    $("btnNext").addEventListener("click", () => goTo(state.activeIndex + 1));
+    $("btnTheme").addEventListener("click", () => document.documentElement.classList.toggle("dark"));
+    $("btnPrint").addEventListener("click", () => window.print());
+    $("btnMenu").addEventListener("click", () => $("sidebar").classList.toggle("open"));
 
-            const closeModal = () => {
-                backdrop.classList.add("opacity-0");
-                modal.classList.remove("modal-open");
-                modal.classList.add("modal-closed");
-                document.body.style.overflow = "";
-                setTimeout(() => modal.classList.add("hidden"), 300);
-            };
-
-            closeBtn.addEventListener("click", closeModal);
-            backdrop.addEventListener("click", closeModal);
-            document.addEventListener("keydown", e => {
-                if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
-            });
-        }
-
-        /* 4. MOBILE MENU */
-        function initMobileMenu() {
-            const btn = document.getElementById("mobile-menu-btn");
-            const menu = document.getElementById("mobile-menu");
-            btn.addEventListener("click", () => menu.classList.toggle("hidden"));
-            document.querySelectorAll(".mobile-link").forEach(link => {
-                link.addEventListener("click", () => menu.classList.add("hidden"));
-            });
-        }
-
-        /* 5. SPOTLIGHT THEO CHUỘT */
-        function initSpotlight() {
-            const hero = document.getElementById("hero");
-            const spotlight = document.getElementById("spotlight");
-            hero.addEventListener("mousemove", e => {
-                const rect = hero.getBoundingClientRect();
-                spotlight.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-                spotlight.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-            });
-        }
-
-        /* 6. SCROLL REVEAL */
-        function initScrollReveal() {
-            const observer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) entry.target.classList.add("active");
-                });
-            }, { threshold: 0.1 });
-            document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-        }
-
-        /* 7. COPY EMAIL & TOAST */
-        function initCopyEmail() {
-            const btn = document.getElementById("copy-email-btn");
-            const toast = document.getElementById("toast");
-            let timer;
-
-            btn.addEventListener("click", () => {
-                const temp = document.createElement("input");
-                temp.value = PORTFOLIO_DATA.contact.email;
-                document.body.appendChild(temp);
-                temp.select();
-                try {
-                    document.execCommand("copy");
-                } catch (err) {
-                    console.error(err);
-                }
-                document.body.removeChild(temp);
-
-                toast.classList.remove("opacity-0", "translate-y-8");
-                toast.classList.add("opacity-100", "translate-y-0");
-                clearTimeout(timer);
-                timer = setTimeout(() => {
-                    toast.classList.add("opacity-0", "translate-y-8");
-                    toast.classList.remove("opacity-100", "translate-y-0");
-                }, 2500);
-            });
-        }
-    </script>
+    renderSidebar();
+    renderStageImmediate();
+  </script>
 </body>
 </html>
